@@ -557,18 +557,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   color:var(--brass);
 }
 .photo-strip{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,20px);
+  display:grid;
+  /* 세 사진의 원본 비율(0.804 / 1.457 / 1.079)만큼 열 폭을 나눠, 잘라내지 않고도 높이가 같아지게 */
+  grid-template-columns:minmax(0,.804fr) minmax(0,1.457fr) minmax(0,1.079fr);
+  gap:clamp(10px,1.6vw,20px);
   margin-top:clamp(48px,6vw,80px);
+  align-items:start;
 }
+.photo-strip figure{display:flex;flex-direction:column;gap:10px}
 .photo-strip figure img{
-  width:100%;aspect-ratio:4/3;object-fit:cover;
+  display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;
+  background:#0B0908;
   border:1px solid rgba(200,157,102,.14);
   filter:grayscale(.15);
   transition:filter .5s var(--ease),transform .6s var(--ease);
 }
 .photo-strip figure:hover img{filter:none;transform:scale(1.015)}
 .photo-strip figcaption{
-  margin-top:10px;font-size:12px;letter-spacing:.04em;color:var(--muted);
+  margin-top:0;font-size:12px;letter-spacing:.04em;color:var(--muted);
 }
 
 /* ---------- books ---------- */
@@ -938,6 +944,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .varchive{grid-template-columns:1fr}
   .varchive .vgroup{grid-column:auto !important;grid-row:auto !important}
 
+  .photo-strip{grid-template-columns:1fr;gap:22px}
+  .photo-strip figure img{height:auto}
+
   .books{grid-template-columns:1fr}
   .book__cover{min-height:0}
 
@@ -963,8 +972,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .process{grid-template-columns:1fr}
   .cards{grid-template-columns:1fr}
   .card,.card--wide{grid-column:span 1}
-  .photo-strip{grid-template-columns:1fr;gap:18px}
-  .photo-strip figure img{aspect-ratio:16/10}
+  .photo-strip{grid-template-columns:1fr;gap:22px}
+  .photo-strip figure img{aspect-ratio:auto;height:auto}
   .gallery{grid-template-columns:1fr 1fr}
   .gallery figcaption{left:12px;bottom:10px;max-width:calc(100% - 24px)}
   .gallery figcaption b{font-size:13px}
