@@ -89,8 +89,7 @@
     sections.forEach(function (s) { spy.observe(s); });
   }
 
-  /* ---------- copy kakaotalk id ---------- */
-  var copyBtn = document.getElementById('copyKakao');
+  /* ---------- copy to clipboard ---------- */
   var toast = document.getElementById('toast');
   var toastTimer;
   function showToast(msg) {
@@ -100,19 +99,50 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.classList.remove('is-visible'); }, 2000);
   }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'absolute'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? resolve() : reject(new Error('copy failed')); }
+      catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+
+  var copyBtn = document.getElementById('copyKakao');
   if (copyBtn) {
     copyBtn.addEventListener('click', function () {
       var id = document.getElementById('kakaoId').textContent.trim();
-      var done = function () { showToast('카카오톡 ID를 복사했습니다 · ' + id); };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(id).then(done, function () { showToast('복사에 실패했습니다 · ' + id); });
-      } else {
-        var ta = document.createElement('textarea');
-        ta.value = id; ta.setAttribute('readonly', ''); ta.style.position = 'absolute'; ta.style.left = '-9999px';
-        document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) { showToast('복사에 실패했습니다 · ' + id); }
-        document.body.removeChild(ta);
-      }
+      copyText(id).then(function () {
+        showToast('카카오톡 ID를 복사했습니다 · ' + id);
+      }, function () {
+        showToast('복사에 실패했습니다 · ' + id);
+      });
+    });
+  }
+
+  /* ---------- copy inquiry e-mail ---------- */
+  var copyEmail = document.getElementById('copyEmail');
+  if (copyEmail) {
+    copyEmail.addEventListener('click', function () {
+      var email = (copyEmail.getAttribute('data-copy') || 'woodentamper@naver.com').trim();
+      var label = copyEmail.textContent;
+      copyText(email).then(function () {
+        showToast('복사되었습니다 · ' + email);
+        copyEmail.textContent = '복사됨';
+        copyEmail.classList.add('is-copied');
+        setTimeout(function () {
+          copyEmail.textContent = label;
+          copyEmail.classList.remove('is-copied');
+        }, 1800);
+      }, function () {
+        showToast('복사가 안 되면 주소를 직접 선택해 주세요 · ' + email);
+      });
     });
   }
 
