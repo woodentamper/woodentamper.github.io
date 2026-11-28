@@ -117,3 +117,12 @@ python3 tools/subset-fonts.py --check   # 기존 폰트만 검증(빠진 글자 
 - 영상 섹션: 썸네일 16장 전부 로드, 탭 3개 전환 정상(PC 1280·모바일 390), 커피TV 링크 25개, 콘솔 오류 0건 — `handoffs/🌐-깃허브-우든탬퍼-대표사이트-준비/video_qa.py`.
 - 검수 스크립트 `handoffs/🌐-깃허브-우든탬퍼-대표사이트-준비/qa.py`, 결과 `evidence/qa-report.json`, 스크린샷 `evidence/`.
 - 강사 이력은 윅스 최종 게시본(`/about`)의 3그룹 구성을 그대로 두고, 마스터 이력서로 항목을 보강했습니다. 연도를 뒤에 두는 형식도 동일합니다.
+
+## 검수 기록 (2026-11-29 · 강사 증명 사진 잘림 수정)
+
+- 지훈 님 지적: 폰에서 강사 섹션 증명 사진 3장이 `aspect-ratio` + `object-fit: cover` + 중앙 정렬 때문에 위아래가 잘려 **얼굴(2022 ALPRO)과 DaVinci 로고(부스 시연)** 가 잘려 보였다.
+- 수정: `.photo-strip`에서 고정 비율·`cover`를 없애고, 세 사진의 **원본 비율(0.804 / 1.457 / 1.079)** 만큼 열 폭을 나눠(`grid-template-columns: minmax(0,.804fr) minmax(0,1.457fr) minmax(0,1.079fr)`) **잘라내지 않고도 세 장의 높이가 같아지게** 했다. 960px 이하에서는 1열(사진 원본 비율 그대로 전폭), 720px 이하도 동일.
+- `trophies-case.jpg`는 인스타그램 스토리 캡처본이라 흰 여백·스토리 화살표·하단 진행 점이 찍혀 있어, 흰 여백과 진행 점을 잘라내고 화살표는 인페인팅으로 지운 뒤 `810×556`으로 다시 저장했다(트로피·메달 내용은 그대로).
+- 라이브 검수(`qa-photos.py`): 390px·1280px 모두 `object-fit: contain`, 원본 비율 대비 렌더 비율 차이 **최대 0.25%**(서브픽셀 반올림) → **잘림 0건**. 세 장 모두 로드, 가로 스크롤 0, `console.error` 0. PC 1280에서 세 장 높이 312·313·313px로 정렬.
+- 스크린샷 `evidence/live-mobile-proof.png` · `live-pc-proof.png`(+ `live-*-instructor.png` 섹션 전체), 결과 `evidence/qa-report.json`. 촬영 시 고정 헤더·하단 바만 `visibility:hidden`으로 잠시 가렸다(레이아웃 불변).
+- **사진을 교체하면** 그 사진의 가로/세로 비율에 맞춰 위 `grid-template-columns`의 `fr` 값도 함께 고쳐야 높이가 다시 맞는다.
