@@ -13,7 +13,8 @@ robots.txt, sitemap.xml    검색엔진 수집용 (주소: https://woodentamper.
 .nojekyll                  GitHub Pages에서 Jekyll 처리 없이 그대로 서빙
 assets/css/style.css       전체 스타일 (다크 우드 · 브라스 톤, 반응형)
 assets/js/main.js          헤더 상태, 모바일 메뉴, 스크롤 리빌, 섹션 내비, 카카오톡 ID 복사
-assets/fonts/              Cormorant Garamond · Noto Serif KR · Noto Sans KR (페이지에 쓰인 글자만 서브셋한 woff)
+assets/fonts/              Cormorant Garamond · Noto Serif KR · Noto Sans KR (페이지에 쓰인 글자만 서브셋한 woff2)
+tools/subset-fonts.py      웹폰트 서브셋 생성·검증 (문구 추가 후 실행)
 assets/img/                사진·로고·지도·OG 이미지
 ```
 
@@ -85,21 +86,16 @@ git push -u origin main
 
 ## 수정할 때 주의
 
-1. **폰트 서브셋**: `assets/fonts/`의 두 한글 woff는 이 페이지에 쓰인 글자 + 여유 글자(총 438자)만 담고 있습니다. 문구를 새로 추가하면 빠진 글자는 시스템 한글 폰트로 대체되어 글꼴이 섞여 보입니다. 아래처럼 다시 만들어 주세요.
+1. **폰트 서브셋**: `assets/fonts/`의 woff2 세 개는 이 페이지에 실제로 쓰인 글자(+안전 글자)만 담은 변수 폰트입니다. **문구를 새로 넣으면 반드시 다시 만들어 주세요.** 서브셋에 빠진 글자는 브라우저가 시스템 폰트로 대체해, 한 단어 안에서 서체가 섞여 보입니다(2026-11-29 지훈 님 지적 사항).
 
 ```bash
-python3 - <<'EOF'
-import pathlib
-from fontTools import subset
-html = pathlib.Path('index.html').read_text(encoding='utf-8')
-js = pathlib.Path('assets/js/main.js').read_text(encoding='utf-8')
-chars = {c for c in set(html) | set(js) if c not in '\r\n\t'}
-pathlib.Path('.build/chars.txt').write_text(''.join(sorted(chars)), encoding='utf-8')
-for src, dst in [('/workspace/assets/fonts/NotoSerifKR.ttf','assets/fonts/notoserifkr-subset.woff'),
-                 ('/workspace/assets/fonts/NotoSansKR.ttf','assets/fonts/notosanskr-subset.woff')]:
-    subset.main([src,'--text-file=.build/chars.txt','--flavor=woff','--layout-features=*','--output-file='+dst])
-EOF
+python3 tools/subset-fonts.py           # 세 서체 재생성 + 검증
+python3 tools/subset-fonts.py --check   # 기존 폰트만 검증(빠진 글자 있으면 실패)
 ```
+
+- 검증이 실패하면 출력된 글자가 빠진 것이니 원본 폰트(`/workspace/assets/fonts/*.ttf`)가 있는 환경에서 다시 생성합니다.
+- 서체 스택(`assets/css/style.css`의 `--serif` / `--serif-kr` / `--sans`)에서 **웹폰트와 시스템 폰트 사이에 다른 웹폰트를 넣지 마세요.** `--serif`는 `Cormorant Garamond → Noto Serif KR` 순서로 라틴과 한글을 이어받습니다. Cormorant는 한글 글리프가 없으므로, 이 순서가 끊기면 한글만 시스템 폰트로 떨어져 한 줄·한 단어 안에서 서체가 섞입니다.
+- 한글과 숫자가 한 낱말로 붙는 곳(`16년`, `6편`, `(2014–현재)`, `MC까지`)은 Cormorant 숫자와 한글이 섞이지 않도록 `var(--serif-kr)` 한 서체로 그립니다.
 
 2. 가격은 바뀔 수 있으니, 스마트스토어·솜씨당 가격이 바뀌면 `index.html`의 클래스 카드 숫자도 함께 수정합니다.
 

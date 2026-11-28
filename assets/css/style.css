@@ -343,7 +343,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   max-width:none;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;
 }
 .section-head__note{
-  /* 한글과 숫자가 한 줄에 섮이는 캐션은 한 서체(Noto Serif KR)로 그린다 — Cormorant 숫자와 한글이 섞으면 서체가 튄다 */
+  /* 한글과 숫자가 한 줄에 섞이는 캡션은 한 서체(Noto Serif KR)로 그린다 — Cormorant 숫자와 한글이 섞으면 서체가 튄다 */
   font-family:var(--serif-kr);font-size:15px;letter-spacing:.06em;
   color:var(--muted);text-align:right;line-height:1.7;
 }
@@ -367,7 +367,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 .split__media:hover img{filter:saturate(.95) brightness(1)}
 .split__media figcaption{
-  margin-top:14px;font-family:var(--serif);font-size:13.5px;
+  margin-top:14px;font-family:var(--serif-kr);font-size:13.5px;
   letter-spacing:.08em;color:var(--muted);
 }
 .split__media::after{
