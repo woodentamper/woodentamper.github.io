@@ -5,21 +5,21 @@
 
 @font-face{
   font-family:"Cormorant Garamond";
-  src:url("../fonts/cormorant-subset.woff") format("woff");
+  src:url("../fonts/cormorant-subset.woff2") format("woff2");
   font-weight:300 700;
   font-style:normal;
   font-display:swap;
 }
 @font-face{
   font-family:"Noto Serif KR";
-  src:url("../fonts/notoserifkr-subset.woff") format("woff");
+  src:url("../fonts/notoserifkr-subset.woff2") format("woff2");
   font-weight:200 900;
   font-style:normal;
   font-display:swap;
 }
 @font-face{
   font-family:"Noto Sans KR";
-  src:url("../fonts/notosanskr-subset.woff") format("woff");
+  src:url("../fonts/notosanskr-subset.woff2") format("woff2");
   font-weight:100 900;
   font-style:normal;
   font-display:swap;
@@ -42,7 +42,9 @@
   --muted-2:#7E7266;
   --line:rgba(200,157,102,.22);
   --line-soft:rgba(244,239,234,.12);
-  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  /* 라틴은 Cormorant, 한글은 같은 계열의 Noto Serif KR — 사이에 시스템 폰트가 끼면
+     한 줄·한 단어 안에서 서체가 섞인다. Cormorant에 없는 기호도 Noto Serif KR이 이어받는다. */
+  --serif:"Cormorant Garamond","Noto Serif KR",Georgia,"Times New Roman",serif;
   --serif-kr:"Noto Serif KR","Apple SD Gothic Neo","Nanum Myeongjo","Malgun Gothic",var(--serif);
   --sans:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --wrap:1180px;
@@ -341,7 +343,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   max-width:none;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;
 }
 .section-head__note{
-  font-family:var(--serif);font-size:15px;letter-spacing:.06em;
+  /* 한글과 숫자가 한 줄에 섮이는 캐션은 한 서체(Noto Serif KR)로 그린다 — Cormorant 숫자와 한글이 섞으면 서체가 튄다 */
+  font-family:var(--serif-kr);font-size:15px;letter-spacing:.06em;
   color:var(--muted);text-align:right;line-height:1.7;
 }
 
@@ -529,7 +532,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 .hist-list li:last-child{border-bottom:0}
 .hist-list__year{
-  font-family:var(--serif);font-size:13.5px;letter-spacing:.04em;color:var(--brass);
+  font-family:var(--serif-kr);font-size:13.5px;letter-spacing:.04em;color:var(--brass);
   white-space:nowrap;
 }
 .award-list{margin-top:6px}
@@ -658,7 +661,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   border-bottom:1px solid transparent;margin-bottom:-1px;
   transition:color .3s var(--ease),border-color .3s var(--ease);
 }
-.vtab span{font-family:var(--serif);font-size:12.5px;color:var(--brass);margin-left:5px;letter-spacing:.06em}
+.vtab span{font-family:var(--serif-kr);font-size:12.5px;color:var(--brass);margin-left:5px;letter-spacing:.06em}
 .vtab:hover{color:var(--cream-2)}
 .vtab[aria-selected="true"]{color:var(--cream);border-bottom-color:var(--brass)}
 .vtab:focus-visible{outline:1px solid var(--brass);outline-offset:4px}
