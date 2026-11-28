@@ -111,6 +111,7 @@ python3 tools/subset-fonts.py --check   # 기존 폰트만 검증(빠진 글자 
 
 ## 검수 기록 (2026-11-29)
 
+- 푸어링 3점 2차 교체(지훈 님 지정 게시물): 튤립 `/p/DcQJrcah9se/`(8월 19일) · 결하트 `/p/DbstFWthRN_/`(8월 6일) · 스완 `/p/DcgcIHghNPN/`(8월 26일). 게시물 표시 이미지의 CDN 파일 ID와 저장 파일 3/3 일치, 라이브 파일 sha256 = 로컬 파일 3/3 일치, 설명은 각 게시물 캡션 원문에서 작성. 라이브 `https://woodentamper.github.io/#works` PC 1280·모바일 390에서 푸어링 6/6 로드·이름과 원문 링크 6/6 일치, `console.error` 0, 요청 실패 0, 가로 스크롤 0, 캡션 넘침 0. 에칭 6점은 그대로(탭 전환·로드 6/6). 스크린샷 `handoffs/🎨-푸어링-3종-인스타-지정본-교체/evidence/live-pouring-updated.png`(모바일 `-mobile.png` · 에칭 `live-etching-unchanged.png`), 검수 스크립트 같은 폴더 `qa_live.py`·`qa_etching.py`.
 - 작품 섹션(2026-11-29 교체): 라이브 `https://woodentamper.github.io/` PC 1280·모바일 390에서 작품 6점 이미지 6/6 로드, 캡션 이름·원문 링크 6/6 일치, `console.error` 0건, 가로 스크롤 0건. 320·360·768px에서도 캡션 넘침 없음. 검수 스크립트 `handoffs/🎨-인스타-최신작품-대조-교체/gallery_qa.py`, 대조표 `handoffs/🎨-인스타-최신작품-대조-교체/evidence/대조표.md`.
 - PC 1280px · 모바일 390px 렌더링: 가로 스크롤 0건(문서 폭 = 뷰포트), 이미지 17장 전부 로드, `console.error` 0건, 페이지 오류 0건.
 - 강사 이력 26줄·클래스 카드 7개(상품 링크 9개) 텍스트 자동 대조 통과.
