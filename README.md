@@ -7,7 +7,7 @@
 ## 구성
 
 ```
-index.html                 전체 페이지 (Hero / Story / Class / Instructor / Books / Gallery / Location)
+index.html                 전체 페이지 (Hero / Story / Class / Instructor / Books / Gallery / Video / Location)
 favicon.png                파비콘
 robots.txt, sitemap.xml    검색엔진 수집용 (주소: https://woodentamper.github.io/)
 .nojekyll                  GitHub Pages에서 Jekyll 처리 없이 그대로 서빙
@@ -27,6 +27,7 @@ assets/img/                사진·로고·지도·OG 이미지
 | Instructor | 김지훈 경력·수상·심사·기획·강의·저서·자격 3그룹 26줄(마스터 이력서 2026-09-13 + 이후 확정 이력 기준), 사진 3종 |
 | Books | 『커피스터디 플러스』(2019, 공저) · 《당신만의 칵테일을 만드세요》(2025, 저서) |
 | Gallery | 라떼아트 작품 6점 |
+| Video Archive | 탭 3개 — 라떼아트 스킬(유튜브 6편) · 디자인별 모아보기(유튜브 10편) · 커피TV 3분 라떼아트(25편: 시즌1 6 / 시즌2 13 / 시즌2-1 4 / 핵심 2) |
 | Location | 주소·수업 안내·주차·전화·이메일·카카오톡, 네이버 지도·약도, SNS 3종(블로그 / @woodentamper / 스마트스토어) |
 
 ## 로컬에서 보기
@@ -47,6 +48,7 @@ python3 -m http.server 8765
 - 수상 표기는 확인된 공식 명칭만 사용: `ALPRO LATTE ART CHAMPIONSHIP`, `Coffee Fest Anaheim`, `KBA`, `KTBC`, `KLAC`.
 - 『커피스터디 플러스』는 **2016년 초판**(집필 2014, 아이비라인 4인 공저 · 라떼아트 파트)이고 **2019-09-25 2판 1쇄**가 나왔습니다. 그래서 `2016 초판 · 2019 2판`으로 함께 표기합니다.
 - 클래스 카드의 상품명·가격·링크는 2026-11-29 스마트스토어(`smartstore.naver.com/woodentamper`) 실제 상품 페이지에서 확인한 값입니다(원포인트 60분 60,000원 상품번호 13897325240 등). 칵테일·위스키·논알콜 클래스는 스토어에 있지만 이 페이지에는 넣지 않습니다.
+- 영상 썸네일만 `i.ytimg.com`(유튜브 썸네일 서버)에서 불러옵니다. 나머지 이미지·폰트는 전부 로컬입니다.
 - 사진은 지훈 님 실제 촬영·수상·시연 사진만 사용. **신분증·사업자등록증 등 증빙 서류 이미지는 사용하지 않았습니다.**
 
 ## 사진 출처
@@ -105,5 +107,6 @@ EOF
 
 - PC 1280px · 모바일 390px 렌더링: 가로 스크롤 0건(문서 폭 = 뷰포트), 이미지 17장 전부 로드, `console.error` 0건, 페이지 오류 0건.
 - 강사 이력 26줄·클래스 카드 7개(상품 링크 9개) 텍스트 자동 대조 통과.
+- 영상 섹션: 썸네일 16장 전부 로드, 탭 3개 전환 정상(PC 1280·모바일 390), 커피TV 링크 25개, 콘솔 오류 0건 — `handoffs/🌐-깃허브-우든탬퍼-대표사이트-준비/video_qa.py`.
 - 검수 스크립트 `handoffs/🌐-깃허브-우든탬퍼-대표사이트-준비/qa.py`, 결과 `evidence/qa-report.json`, 스크린샷 `evidence/`.
 - 강사 이력은 윅스 최종 게시본(`/about`)의 3그룹 구성을 그대로 두고, 마스터 이력서로 항목을 보강했습니다. 연도를 뒤에 두는 형식도 동일합니다.
