@@ -27,7 +27,7 @@ assets/img/                사진·로고·지도·OG 이미지
 | Class | 스마트스토어 실제 상품 7종 — 원포인트 60분 60,000원 · 1:1 맞춤형 120분 100,000원(2회 190,000 / 3회 280,000 / 4회 370,000 / 5회 450,000 / 10회 850,000) · 에칭 원데이 60,000원 · 커피(핸드드립) 원데이 60,000원 · 강사 양성 150,000원 · 호주워홀 HRUMEL 원데이 150,000원(3회 450,000 / 6회 600,000) · 솜씨당 할인가 |
 | Instructor | 김지훈 경력·수상·심사·기획·강의·저서·자격 3그룹 26줄(마스터 이력서 2026-09-13 + 이후 확정 이력 기준), 사진 3종 |
 | Books | 『커피스터디 플러스』(2019, 공저) · 《당신만의 칵테일을 만드세요》(2025, 저서) |
-| Gallery | **탭 2개** — ① 푸어링 6점(결하트 · 튤립 · 로제타 · 스완 · 장미 · 로제타+튤립) ② 에칭 6점(우사기 캐릭터 에칭 · 아기 오리 · 펭귄 · 곰 · 할로윈 유령 · 드라큘라). 2026-11-29 지훈 님 지시로 인스타그램(@woodentamper) 게시물에서 사진·이름·설명을 가져와 채웠고, 사진을 누르면 원문 게시물로 이동(결하트만 원문 게시물을 확인하지 못해 `@woodentamper` 프로필로 연결) |
+| Gallery | **탭 2개** — ① 푸어링 6점(결하트 · 튤립 · 로제타 · 스완 · 장미 · 로제타+튤립) ② 에칭 6점(우사기 캐릭터 에칭 · 아기 오리 · 펭귄 · 곰 · 할로윈 유령 · 드라큘라). 2026-11-29 지훈 님 지시로 인스타그램(@woodentamper) 게시물에서 사진·이름·설명을 가져와 채웠고, 사진을 누르면 원문 게시물로 이동. 같은 날 지훈 님이 지정한 3점(튤립 `/p/DcQJrcah9se/` · 결하트 `/p/DbstFWthRN_/` · 스완 `/p/DcgcIHghNPN/`)으로 사진·설명·링크를 2차 교체 |
 | Reviews | 2026-11-29 추가 — 네이버 스마트스토어 120분 클래스(상품 `11084186930`) 실제 구매 후기 4건 원문 + 평점 4.89(9건) 표기. 하단에 전체 후기 링크 |
 | Video Archive | 탭 3개 — 라떼아트 스킬(유튜브 6편) · 디자인별 모아보기(유튜브 10편) · 커피TV 3분 라떼아트(25편: 시즌1 6 / 시즌2 13 / 시즌2-1 4 / 핵심 2) |
 | Mobile bar | 2026-11-29 추가 — 768px 이하에서 스크롤 시 하단 고정 `클래스 예약` / `섭외·문의` 2버튼. 히어로에서는 숨고 푸터에 닿으면 사라짐 |
@@ -63,13 +63,13 @@ python3 -m http.server 8765
 | `award-alpro.jpg` | 2022 ALPRO 성인부 1등 시상 사진 |
 | `trophies-case.jpg` | 매장 트로피·메달 케이스 |
 | `davinci-demo.jpg` | DaVinci Gourmet 부스 시연 |
-| `latte-*.jpg` | 라떼아트 작품 — 갤러리 사진은 인스타그램 `@woodentamper` 원문 게시물 원본(`/media/?size=l`, 1080×1080). 2026-11-29 추가: `latte-tulip.jpg`(프레임튤립 장미) · `latte-swan-ig.jpg`(스완) · `latte-duck.jpg`(아기 오리) · `latte-ghost.jpg`(할로윈 유령) · `latte-dracula.jpg`(드라큘라). `latte-heart.jpg`(결하트)는 지훈 님 기존 촬영본, `latte-swan.jpg`는 스토리 섹션용 기존 촬영본 |
+| `latte-*.jpg` | 라떼아트 작품 — 갤러리 사진은 인스타그램 `@woodentamper` 원문 게시물 원본(`/media/?size=l`, 1080×1080). 2026-11-29 추가: `latte-tulip.jpg`(튤립 `/p/DcQJrcah9se/`, 8월 19일) · `latte-swan-ig.jpg`(스완 `/p/DcgcIHghNPN/`, 8월 26일) · `latte-heart.jpg`(결하트 `/p/DbstFWthRN_/`, 8월 6일) · `latte-duck.jpg`(아기 오리) · `latte-ghost.jpg`(할로윈 유령) · `latte-dracula.jpg`(드라큘라). `latte-swan.jpg`는 스토리 섹션용 지훈 님 기존 촬영본 |
 | `book-cocktail.jpg` | 《당신만의 칵테일을 만드세요》 표지 |
 | `book-coffeestudy.jpg` | 『커피스터디 플러스』 라떼아트 파트 내지 |
 | `map.jpg` | 네이버 지도 약도 — 화곡역 5번 출구부터 매장까지, `우든탬퍼` 표지 잘림 없음 |
 | `og-class.jpg` | SNS 공유용 카드 이미지(1200×630) |
 
-쓰지 않는 보관용 파일: `bar-poster.jpg`(2026.11 일본 위스키 이벤트 메뉴판), `map-fit*.jpg`·`map-safe.jpg`(약도 크롭 변형), `hero-band.jpg`·`plate-*.jpg`·`solid-*.jpg`(윅스 업로드용), `latte-pegasus.jpg`·`latte-bird.jpg`·`latte-rosetulip.jpg`·`latte-heart.jpg`(2026-11-29 갤러리 교체로 참조 해제 — '페가수스'·'파랑새'는 지훈 님 작품명이 아니고, `latte-rosetulip.jpg`·`latte-heart.jpg`는 인스타 표기(프레임튤립 장미·결하트)와 다른 이름으로 달려 있던 옛 촬영본).
+쓰지 않는 보관용 파일: `bar-poster.jpg`(2026.11 일본 위스키 이벤트 메뉴판), `map-fit*.jpg`·`map-safe.jpg`(약도 크롭 변형), `hero-band.jpg`·`plate-*.jpg`·`solid-*.jpg`(윅스 업로드용), `latte-pegasus.jpg`·`latte-bird.jpg`·`latte-rosetulip.jpg`(2026-11-29 갤러리 교체로 참조 해제 — '페가수스'·'파랑새'는 지훈 님 작품명이 아니고, `latte-rosetulip.jpg`는 '로제타+튤립' 옛 이름으로 달려 있던 촬영본).
 
 ## 배포 (GitHub Pages)
 
