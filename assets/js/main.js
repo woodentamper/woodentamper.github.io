@@ -1,0 +1,122 @@
+/* woodenTAMPER — interaction */
+(function () {
+  'use strict';
+
+  var header = document.getElementById('siteHeader');
+  var toggle = document.getElementById('menuToggle');
+  var menu = document.getElementById('mobileMenu');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- header state ---------- */
+  var lastY = 0;
+  function onScroll() {
+    var y = window.scrollY || window.pageYOffset;
+    header.classList.toggle('is-scrolled', y > 24);
+    lastY = y;
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- mobile menu ---------- */
+  function openMenu() {
+    menu.hidden = false;
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-label', '메뉴 닫기');
+    document.body.style.overflow = 'hidden';
+    var first = menu.querySelector('a');
+    if (first) first.focus({ preventScroll: true });
+  }
+  function closeMenu() {
+    menu.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', '메뉴 열기');
+    document.body.style.overflow = '';
+  }
+  if (toggle && menu) {
+    toggle.addEventListener('click', function () {
+      if (menu.hidden) openMenu(); else closeMenu();
+    });
+    menu.addEventListener('click', function (e) {
+      var link = e.target.closest('a');
+      if (link && link.getAttribute('href').charAt(0) === '#') closeMenu();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hidden) { closeMenu(); toggle.focus(); }
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 960 && !menu.hidden) closeMenu();
+    });
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  reveals.forEach(function (el) {
+    var d = el.getAttribute('data-delay');
+    if (d) el.style.setProperty('--d', d + 'ms');
+  });
+  if (!('IntersectionObserver' in window) || reduceMotion) {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- active nav ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var sections = navLinks.map(function (a) {
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+  var heroEl = document.getElementById('top');
+  if (heroEl) sections.push(heroEl);
+
+  if (sections.length && 'IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var id = '#' + entry.target.id;
+        navLinks.forEach(function (a) {
+          a.classList.toggle('is-active', id !== '#top' && a.getAttribute('href') === id);
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    sections.forEach(function (s) { spy.observe(s); });
+  }
+
+  /* ---------- copy kakaotalk id ---------- */
+  var copyBtn = document.getElementById('copyKakao');
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('is-visible'); }, 2000);
+  }
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var id = document.getElementById('kakaoId').textContent.trim();
+      var done = function () { showToast('카카오톡 ID를 복사했습니다 · ' + id); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(id).then(done, function () { showToast('복사에 실패했습니다 · ' + id); });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = id; ta.setAttribute('readonly', ''); ta.style.position = 'absolute'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { showToast('복사에 실패했습니다 · ' + id); }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  /* ---------- year ---------- */
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+})();

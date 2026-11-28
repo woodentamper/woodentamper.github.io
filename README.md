@@ -1,0 +1,107 @@
+# woodenTAMPER — 공식 홈페이지 (2026 리뉴얼 · GitHub Pages 배포용)
+
+기존 Wix 사이트(`woodentamper.wixsite.com/woodentamper`)의 2016년 내용을 2026년 11월 기준으로 다시 만든 **단일 페이지 반응형 사이트**입니다.
+2026-11-28 지훈 님 지시로 **라떼아트 & 커피 1:1 클래스 · 강사 김지훈 전문 페이지** 하나로 정리했습니다. Bar(칵테일·위스키·야간 영업·좌석 수) 관련 내용은 이 사이트에서 모두 빠졌습니다.
+빌드 도구 없이 HTML/CSS/JS 정적 파일만으로 동작하며, 외부 CDN에 의존하지 않습니다(폰트·이미지 모두 로컬).
+
+## 구성
+
+```
+index.html                 전체 페이지 (Hero / Story / Class / Instructor / Books / Gallery / Location)
+favicon.png                파비콘
+robots.txt, sitemap.xml    검색엔진 수집용 (주소: https://woodentamper.github.io/)
+.nojekyll                  GitHub Pages에서 Jekyll 처리 없이 그대로 서빙
+assets/css/style.css       전체 스타일 (다크 우드 · 브라스 톤, 반응형)
+assets/js/main.js          헤더 상태, 모바일 메뉴, 스크롤 리빌, 섹션 내비, 카카오톡 ID 복사
+assets/fonts/              Cormorant Garamond · Noto Serif KR · Noto Sans KR (페이지에 쓰인 글자만 서브셋한 woff)
+assets/img/                사진·로고·지도·OG 이미지
+```
+
+## 페이지 내용
+
+| 섹션 | 내용 |
+| --- | --- |
+| Hero | `woodenTAMPER` · `Latte Art & Barista 1:1 Training` · 낮 시간 사전 예약제 1:1 레슨 안내 · CTA `클래스 보기` / `오시는 길` |
+| Story | 16년 코칭 철학("라떼아트이기 이전에, 카페 음료다") + 수업 진행 3단계(진단 → 교정 → 연습) |
+| Class | 60분 원포인트 60,000원 · 120분 맞춤형 100,000원(3회 280,000 / 5회 450,000 / 10회 850,000) · 1시간 원데이(핸드드립·에칭) 60,000원 · 호주워홀 HRUMEL(이현정 강사) 150,000원~ · 솜씨당 할인가 |
+| Instructor | 김지훈 경력·수상·심사·기획·강의·저서·자격(윅스 최종본과 동일한 3그룹 18줄), 사진 3종 |
+| Books | 『커피스터디 플러스』(2019, 공저) · 《당신만의 칵테일을 만드세요》(2025, 저서) |
+| Gallery | 라떼아트 작품 6점 |
+| Location | 주소·수업 안내·주차·전화·이메일·카카오톡, 네이버 지도·약도, SNS 3종(블로그 / @woodentamper / 스마트스토어) |
+
+## 로컬에서 보기
+
+```bash
+cd sites/woodentamper
+python3 -m http.server 8765
+# 브라우저에서 http://127.0.0.1:8765/ 열기
+```
+
+> `index.html`을 파일로 바로 열면(`file://`) 일부 브라우저가 웹폰트 로드를 막습니다. 위처럼 간단한 서버로 열어 주세요.
+
+## 콘텐츠 기준
+
+- 상호 표기는 항상 `woodenTAMPER`. 이 페이지는 **클래스·강사 전용**이며 Bar 홍보 요소(칵테일·위스키·야간 영업시간·좌석 수·`@bar_wdtp` 링크)를 넣지 않습니다. (저서 《당신만의 칵테일을 만드세요》는 저술 이력으로 유지)
+- 주소: `서울특별시 강서구 강서로29길 11, 1층 101호 (화곡동 400-1)` · 화곡역 5번 출구 도보 5분 · 주차 1대 가능 — 윅스 라이브 푸터와 동일.
+- 클래스 가격·링크는 2026-11-28 기준 스마트스토어/솜씨당 실제 페이지 기준.
+- 수상 표기는 확인된 공식 명칭만 사용: `ALPRO LATTE ART CHAMPIONSHIP`, `Coffee Fest Anaheim`, `KBA`, `KTBC`, `KLAC`.
+- 『커피스터디 플러스』 발행연도는 **2019**(아이비라인, 2019-09-25, YES24 기준)로 표기합니다. 윅스 강사이력에는 `2016`으로 적혀 있어 2026-11-29 이 사이트에서 2019로 바로잡았습니다.
+- 사진은 지훈 님 실제 촬영·수상·시연 사진만 사용. **신분증·사업자등록증 등 증빙 서류 이미지는 사용하지 않았습니다.**
+
+## 사진 출처
+
+| 파일 | 원본 |
+| --- | --- |
+| `hero-shelf.jpg` | 매장 트로피 선반(2018 Maris 2위·2016 Coffee Fest 2위)、《커피스터디 플러스》 실물 |
+| `portrait-kba.jpg` | 2019 KBA 라떼아트 위너 포스터 |
+| `award-alpro.jpg` | 2022 ALPRO 성인부 1등 시상 사진 |
+| `trophies-case.jpg` | 매장 트로피·메달 케이스 |
+| `davinci-demo.jpg` | DaVinci Gourmet 부스 시연 |
+| `latte-*.jpg` | 라떼아트 작품(로제타·로즈튤립·페가수스·백조·파랑새·결하트) |
+| `book-cocktail.jpg` | 《당신만의 칵테일을 만드세요》 표지 |
+| `book-coffeestudy.jpg` | 『커피스터디 플러스』 라떼아트 파트 내지 |
+| `map.jpg` | 네이버 지도 약도 — 화곡역 5번 출구부터 매장까지, `우든탬퍼` 표지 잘림 없음 |
+| `og-class.jpg` | SNS 공유용 카드 이미지(1200×630) |
+
+쓰지 않는 보관용 파일: `bar-poster.jpg`(2026.11 일본 위스키 이벤트 메뉴판), `map-fit*.jpg`·`map-safe.jpg`(약도 크롭 변형), `hero-band.jpg`·`plate-*.jpg`·`solid-*.jpg`(윅스 업로드용).
+
+## 배포 (GitHub Pages)
+
+주소는 `https://woodentamper.github.io/` — 저장소 이름이 `woodentamper.github.io`여야 루트 주소로 열립니다.
+
+```bash
+# 지훈 님이 GitHub에서 woodentamper.github.io 저장소를 Public으로 만든 뒤
+cd sites/woodentamper
+git remote add origin https://github.com/woodentamper/woodentamper.github.io.git
+git push -u origin main
+```
+
+- Pages 소스: `Settings → Pages → Source: Deploy from a branch → main / (root)`.
+- OG·canonical 태그는 이미 `https://woodentamper.github.io/` 절대 주소로 맞춰 두었습니다.
+- 나중에 `woodentamper.com` 같은 도메인을 붙이면 `index.html`의 `canonical`·`og:url`·`og:image`, `sitemap.xml`, `robots.txt` 주소를 함께 바꿔 주세요.
+
+## 수정할 때 주의
+
+1. **폰트 서브셋**: `assets/fonts/`의 두 한글 woff는 이 페이지에 쓰인 글자 + 여유 글자(총 438자)만 담고 있습니다. 문구를 새로 추가하면 빠진 글자는 시스템 한글 폰트로 대체되어 글꼴이 섞여 보입니다. 아래처럼 다시 만들어 주세요.
+
+```bash
+python3 - <<'EOF'
+import pathlib
+from fontTools import subset
+html = pathlib.Path('index.html').read_text(encoding='utf-8')
+js = pathlib.Path('assets/js/main.js').read_text(encoding='utf-8')
+chars = {c for c in set(html) | set(js) if c not in '\r\n\t'}
+pathlib.Path('.build/chars.txt').write_text(''.join(sorted(chars)), encoding='utf-8')
+for src, dst in [('/workspace/assets/fonts/NotoSerifKR.ttf','assets/fonts/notoserifkr-subset.woff'),
+                 ('/workspace/assets/fonts/NotoSansKR.ttf','assets/fonts/notosanskr-subset.woff')]:
+    subset.main([src,'--text-file=.build/chars.txt','--flavor=woff','--layout-features=*','--output-file='+dst])
+EOF
+```
+
+2. 가격은 바뀔 수 있으니, 스마트스토어·솜씨당 가격이 바뀌면 `index.html`의 클래스 카드 숫자도 함께 수정합니다.
+
+## 검수 기록 (2026-11-29)
+
+- PC 1280px · 모바일 390px 렌더링: 가로 스크롤 0건(문서 폭 = 뷰포트), 이미지 17장 전부 로드, `console.error` 0건, 페이지 오류 0건.
+- 검수 스크립트 `handoffs/🌐-깃허브-우든탬퍼-대표사이트-준비/qa.py`, 결과 `evidence/qa-report.json`, 스크린샷 `evidence/`.
+- 강사 이력은 윅스 최종 게시본(`/about`)과 같은 3그룹 18줄이며, 연도를 뒤에 두는 형식도 동일합니다.
