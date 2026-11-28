@@ -7,7 +7,7 @@
 ## 구성
 
 ```
-index.html                 전체 페이지 (Hero / Story / Class / Instructor / Books / Gallery / Video / Location)
+index.html                 전체 페이지 (Hero / Story / Class / Instructor / Books / Gallery / Reviews / Video / Location)
 favicon.png                파비콘
 robots.txt, sitemap.xml    검색엔진 수집용 (주소: https://woodentamper.github.io/)
 .nojekyll                  GitHub Pages에서 Jekyll 처리 없이 그대로 서빙
@@ -27,8 +27,10 @@ assets/img/                사진·로고·지도·OG 이미지
 | Class | 스마트스토어 실제 상품 7종 — 원포인트 60분 60,000원 · 1:1 맞춤형 120분 100,000원(2회 190,000 / 3회 280,000 / 4회 370,000 / 5회 450,000 / 10회 850,000) · 에칭 원데이 60,000원 · 커피(핸드드립) 원데이 60,000원 · 강사 양성 150,000원 · 호주워홀 HRUMEL 원데이 150,000원(3회 450,000 / 6회 600,000) · 솜씨당 할인가 |
 | Instructor | 김지훈 경력·수상·심사·기획·강의·저서·자격 3그룹 26줄(마스터 이력서 2026-09-13 + 이후 확정 이력 기준), 사진 3종 |
 | Books | 『커피스터디 플러스』(2019, 공저) · 《당신만의 칵테일을 만드세요》(2025, 저서) |
-| Gallery | 라떼아트 작품 6점 — 2026-11-29 지훈 님 인스타그램(@woodentamper) 최신 게시물에서 사진·디자인 이름·설명을 그대로 가져와 교체(우사기 캐릭터 에칭 · 펭귄 · 곰 · 장미 · 로제타 · 로제타+튤립). 각 사진을 누르면 원문 게시물로 이동 |
+| Gallery | **탭 2개** — ① 푸어링 6점(결하트 · 튤립 · 로제타 · 스완 · 장미 · 로제타+튤립) ② 에칭 6점(우사기 캐릭터 에칭 · 아기 오리 · 펭귄 · 곰 · 할로윈 유령 · 드라큘라). 2026-11-29 지훈 님 지시로 인스타그램(@woodentamper) 게시물에서 사진·이름·설명을 가져와 채웠고, 사진을 누르면 원문 게시물로 이동(결하트만 원문 게시물을 확인하지 못해 `@woodentamper` 프로필로 연결) |
+| Reviews | 2026-11-29 추가 — 네이버 스마트스토어 120분 클래스(상품 `11084186930`) 실제 구매 후기 4건 원문 + 평점 4.89(9건) 표기. 하단에 전체 후기 링크 |
 | Video Archive | 탭 3개 — 라떼아트 스킬(유튜브 6편) · 디자인별 모아보기(유튜브 10편) · 커피TV 3분 라떼아트(25편: 시즌1 6 / 시즌2 13 / 시즌2-1 4 / 핵심 2) |
+| Mobile bar | 2026-11-29 추가 — 768px 이하에서 스크롤 시 하단 고정 `클래스 예약` / `섭외·문의` 2버튼. 히어로에서는 숨고 푸터에 닿으면 사라짐 |
 | Location | 주소·수업 안내·주차·전화·이메일·카카오톡, 네이버 지도·약도, SNS 3종(블로그 / @woodentamper / 스마트스토어) |
 
 ## 로컬에서 보기
@@ -61,7 +63,7 @@ python3 -m http.server 8765
 | `award-alpro.jpg` | 2022 ALPRO 성인부 1등 시상 사진 |
 | `trophies-case.jpg` | 매장 트로피·메달 케이스 |
 | `davinci-demo.jpg` | DaVinci Gourmet 부스 시연 |
-| `latte-*.jpg` | 라떼아트 작품 — 갤러리 6점은 인스타그램 `@woodentamper` 원문 게시물에서 내려받은 사진(2026-09-30~2026-11-21), `latte-swan.jpg`만 스토리 섹션용 기존 촬영본 |
+| `latte-*.jpg` | 라떼아트 작품 — 갤러리 사진은 인스타그램 `@woodentamper` 원문 게시물 원본(`/media/?size=l`, 1080×1080). 2026-11-29 추가: `latte-tulip.jpg`(프레임튤립 장미) · `latte-swan-ig.jpg`(스완) · `latte-duck.jpg`(아기 오리) · `latte-ghost.jpg`(할로윈 유령) · `latte-dracula.jpg`(드라큘라). `latte-heart.jpg`(결하트)는 지훈 님 기존 촬영본, `latte-swan.jpg`는 스토리 섹션용 기존 촬영본 |
 | `book-cocktail.jpg` | 《당신만의 칵테일을 만드세요》 표지 |
 | `book-coffeestudy.jpg` | 『커피스터디 플러스』 라떼아트 파트 내지 |
 | `map.jpg` | 네이버 지도 약도 — 화곡역 5번 출구부터 매장까지, `우든탬퍼` 표지 잘림 없음 |
@@ -98,6 +100,14 @@ python3 tools/subset-fonts.py --check   # 기존 폰트만 검증(빠진 글자 
 - 한글과 숫자가 한 낱말로 붙는 곳(`16년`, `6편`, `(2014–현재)`, `MC까지`)은 Cormorant 숫자와 한글이 섞이지 않도록 `var(--serif-kr)` 한 서체로 그립니다.
 
 2. 가격은 바뀔 수 있으니, 스마트스토어·솜씨당 가격이 바뀌면 `index.html`의 클래스 카드 숫자도 함께 수정합니다.
+
+## 검수 기록 (2026-11-29 · 작품 탭 분리 · 후기 · 모바일 바)
+
+- 작품 카테고리 탭: 라이브 PC 1280 · 모바일 390에서 **푸어링 6/6 · 에칭 6/6** 이미지 로드, 이름·파일명 12/12 일치, 탭 전환 정상, 가로 스크롤 0, `console.error` 0, 요청 실패 0.
+- `/#works` 앵커 이동 확인(섹션 상단 86px, 헤더 82px). 검수 스크립트 `handoffs/🎨-작품-푸어링-6종-에칭-카테고리-분리/qa_works.py`, 결과 `evidence/qa-report.json`, 스크린샷 `evidence/live-pouring.png` · `live-etching.png` · `live-reviews.png`(모바일 `-mobile` 판본 포함).
+- 수강생 후기 4건: 문구·날짜·수강 횟수를 스마트스토어 후기 원문 이미지와 1:1 대조, 지어낸 문구 0건.
+- 모바일 고정 바: y=1800에서 표시(opacity 1, 높이 67px), 푸터 도달 시 숨김, PC(`>768px`)에서는 `display:none`, 바 높이만큼 본문 `padding-bottom` 확보.
+- 폰트: `python3 tools/subset-fonts.py` 재생성 후 `--check` 통과(세 서체 누락 0).
 
 ## 검수 기록 (2026-11-29)
 
