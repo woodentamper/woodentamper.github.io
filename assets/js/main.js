@@ -178,6 +178,56 @@
     });
   }
 
+  /* ---------- gallery category tabs ---------- */
+  var gtabs = document.querySelector('.gtabs');
+  if (gtabs) {
+    var gtabsList = Array.prototype.slice.call(gtabs.querySelectorAll('.gtab'));
+    var gSelect = function (tab, focus) {
+      gtabsList.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus({ preventScroll: true });
+    };
+    gtabsList.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { gSelect(tab, false); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = gtabsList[(i + 1) % gtabsList.length];
+        else if (e.key === 'ArrowLeft') next = gtabsList[(i - 1 + gtabsList.length) % gtabsList.length];
+        else if (e.key === 'Home') next = gtabsList[0];
+        else if (e.key === 'End') next = gtabsList[gtabsList.length - 1];
+        if (next) { e.preventDefault(); gSelect(next, true); }
+      });
+    });
+  }
+
+  /* ---------- mobile action bar ---------- */
+  var moBar = document.getElementById('moBar');
+  if (moBar) {
+    var footer = document.querySelector('.site-footer');
+    var barTick = false;
+    var updateBar = function () {
+      var y = window.pageYOffset || document.documentElement.scrollTop;
+      var nearFooter = false;
+      if (footer) {
+        var r = footer.getBoundingClientRect();
+        nearFooter = r.top < window.innerHeight - 10;
+      }
+      if (y > 480 && !nearFooter) moBar.classList.add('is-on');
+      else moBar.classList.remove('is-on');
+      barTick = false;
+    };
+    window.addEventListener('scroll', function () {
+      if (!barTick) { barTick = true; window.requestAnimationFrame(updateBar); }
+    }, { passive: true });
+    window.addEventListener('resize', updateBar, { passive: true });
+    updateBar();
+  }
+
   /* ---------- year ---------- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());

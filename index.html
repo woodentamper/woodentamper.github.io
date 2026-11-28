@@ -65,6 +65,7 @@
       <a href="#instructor">강사</a>
       <a href="#books">저서</a>
       <a href="#gallery">작품</a>
+      <a href="#reviews">후기</a>
       <a href="#video">영상</a>
       <a href="#inquiry">섭외·협업</a>
       <a href="#location">오시는 길</a>
@@ -85,9 +86,10 @@
     <a href="#instructor"><span>03</span>강사</a>
     <a href="#books"><span>04</span>저서</a>
     <a href="#gallery"><span>05</span>작품</a>
-    <a href="#video"><span>06</span>영상</a>
-    <a href="#inquiry"><span>07</span>섭외·협업</a>
-    <a href="#location"><span>08</span>오시는 길</a>
+    <a href="#reviews"><span>06</span>후기</a>
+    <a href="#video"><span>07</span>영상</a>
+    <a href="#inquiry"><span>08</span>섭외·협업</a>
+    <a href="#location"><span>09</span>오시는 길</a>
   </nav>
   <div class="mobile-menu__foot">
     <a class="btn btn--brass" href="https://smartstore.naver.com/woodentamper" target="_blank" rel="noopener">스마트스토어에서 예약</a>
@@ -407,6 +409,7 @@
   </section>
 
   <!-- GALLERY -->
+  <div id="works"></div>
   <section class="section section--gallery" id="gallery" aria-label="라떼아트 작품">
     <div class="wrap">
       <header class="section-head section-head--row reveal">
@@ -414,34 +417,100 @@
           <p class="eyebrow">Latte Art</p>
           <h2 class="h2">한 잔의 결과.</h2>
         </div>
-        <p class="section-head__note">인스타그램 <a class="note-link" href="https://www.instagram.com/woodentamper/" target="_blank" rel="noopener">@woodentamper</a> 최신 작품 6점<br><span class="note-sub">사진을 누르면 원문 게시물로 이동합니다</span></p>
+        <p class="section-head__note">인스타그램 <a class="note-link" href="https://www.instagram.com/woodentamper/" target="_blank" rel="noopener">@woodentamper</a> 작업 노트<br><span class="note-sub">사진을 누르면 원문 게시물로 이동합니다</span></p>
       </header>
+      <div class="gtabs reveal" role="tablist" aria-label="작품 분류">
+        <button class="gtab" id="gtabPour" type="button" role="tab" aria-selected="true" aria-controls="gpanelPour">푸어링 <span>6점</span></button>
+        <button class="gtab" id="gtabEtch" type="button" role="tab" aria-selected="false" aria-controls="gpanelEtch" tabindex="-1">에칭 <span>6점</span></button>
+      </div>
     </div>
-    <div class="gallery">
+    <div class="gpanel" id="gpanelPour" role="tabpanel" aria-labelledby="gtabPour">
+      <div class="gallery">
       <figure class="reveal">
-        <a class="gallery__item" href="https://www.instagram.com/p/DgARaD0ib23/" target="_blank" rel="noopener" aria-label="우사기 캐릭터 에칭 — 인스타그램 원문 게시물"><img src="assets/img/latte-usagi.jpg" alt="우사기 캐릭터 에칭 라떼아트 — 원형 우유 거품 바탕에 에칭으로 귀와 눈, 볼터치를 그린 잔" width="848" height="848" loading="lazy" decoding="async"></a>
+        <a class="gallery__item" href="https://www.instagram.com/woodentamper/" target="_blank" rel="noopener" aria-label="결하트 — 인스타그램 @woodentamper"><img src="assets/img/latte-heart.jpg" alt="결하트 라떼아트 — 하트 안쪽에 잔물결 결을 넣어 마무리한 잔" width="1080" height="1080" loading="lazy" decoding="async"></a>
+        <figcaption><b>결하트</b><span>제자리에서 결을 모으는 기본 하트</span></figcaption>
+      </figure>
+      <figure class="reveal" data-delay="60">
+        <a class="gallery__item" href="https://www.instagram.com/p/Dd5IBCZhtD5/" target="_blank" rel="noopener" aria-label="튤립 — 인스타그램 원문 게시물"><img src="assets/img/latte-tulip.jpg" alt="튤립 라떼아트 — 프레임튤립 바탕 위에 장미를 얹은 잔" width="1080" height="1080" loading="lazy" decoding="async"></a>
+        <figcaption><b>튤립</b><span>프레임튤립 위에 장미 한 송이</span></figcaption>
+      </figure>
+      <figure class="reveal" data-delay="120">
+        <a class="gallery__item" href="https://www.instagram.com/p/DeYIWl8hUKt/" target="_blank" rel="noopener" aria-label="로제타 — 인스타그램 원문 게시물"><img src="assets/img/latte-rosetta.jpg" alt="로제타 라떼아트 — 결하트에서 뒤로 빠져 만든 결의 잔" width="1080" height="1080" loading="lazy" decoding="async"></a>
+        <figcaption><b>로제타</b><span>결하트에서 뒤로 빠지면 로제타</span></figcaption>
+      </figure>
+      <figure class="reveal">
+        <a class="gallery__item" href="https://www.instagram.com/p/Dd1DdoCSDG4/" target="_blank" rel="noopener" aria-label="스완 — 인스타그램 원문 게시물"><img src="assets/img/latte-swan-ig.jpg" alt="스완 라떼아트 — 하트 스택으로 날개를 쌓아 올린 백조 잔" width="1080" height="1080" loading="lazy" decoding="async"></a>
+        <figcaption><b>스완</b><span>하트인하트에 이어 그리는 스완</span></figcaption>
+      </figure>
+      <figure class="reveal" data-delay="60">
+        <a class="gallery__item" href="https://www.instagram.com/p/DejA13kBg6F/" target="_blank" rel="noopener" aria-label="장미 — 인스타그램 원문 게시물"><img src="assets/img/latte-rose.jpg" alt="장미 라떼아트 — 9번의 푸어링 분배로 잎사귀와 꽃송이를 그린 잔" width="1080" height="1080" loading="lazy" decoding="async"></a>
+        <figcaption><b>장미</b><span>9번의 푸어링 분배 · ++난이도</span></figcaption>
+      </figure>
+      <figure class="reveal" data-delay="120">
+        <a class="gallery__item" href="https://www.instagram.com/p/Dd77olohWkC/" target="_blank" rel="noopener" aria-label="로제타+튤립 — 인스타그램 원문 게시물"><img src="assets/img/latte-rosetta-tulip.jpg" alt="로제타+튤립 라떼아트 — 로제타 결에 튤립 스택을 얹은 잔" width="1080" height="1080" loading="lazy" decoding="async"></a>
+        <figcaption><b>로제타+튤립</b><span>로제타 결 + 튤립 스택</span></figcaption>
+      </figure>
+    </div>
+    </div>
+    <div class="gpanel" id="gpanelEtch" role="tabpanel" aria-labelledby="gtabEtch" hidden>
+      <div class="gallery">
+      <figure class="reveal">
+        <a class="gallery__item" href="https://www.instagram.com/p/DgARaD0ib23/" target="_blank" rel="noopener" aria-label="우사기 캐릭터 에칭 — 인스타그램 원문 게시물"><img src="assets/img/latte-usagi.jpg" alt="우사기 캐릭터 에칭 라떼아트 — 원형 우유 거품 바탕에 에칭으로 귀와 눈, 볼터치를 그린 잔" width="1080" height="1080" loading="lazy" decoding="async"></a>
         <figcaption><b>우사기 캐릭터 에칭</b><span>원형 바탕 위 에칭 디테일</span></figcaption>
       </figure>
       <figure class="reveal" data-delay="60">
-        <a class="gallery__item" href="https://www.instagram.com/p/DeyP45Qhsh_/" target="_blank" rel="noopener" aria-label="펭귄 라떼아트 — 인스타그램 원문 게시물"><img src="assets/img/latte-penguin.jpg" alt="펭귄 라떼아트 — 원을 앞으로 밀어 만든 타원형 바탕에 에칭으로 부리와 날개를 그린 잔" width="1080" height="1080" loading="lazy" decoding="async"></a>
+        <a class="gallery__item" href="https://www.instagram.com/p/DevZAZEh3ZW/" target="_blank" rel="noopener" aria-label="아기 오리 — 인스타그램 원문 게시물"><img src="assets/img/latte-duck.jpg" alt="아기 오리 에칭 라떼아트 — 둥근 바탕에 에칭으로 눈과 부리, 하트 날개를 그린 잔" width="1080" height="1080" loading="lazy" decoding="async"></a>
+        <figcaption><b>아기 오리</b><span>둥근 바탕에 하트 날개</span></figcaption>
+      </figure>
+      <figure class="reveal" data-delay="120">
+        <a class="gallery__item" href="https://www.instagram.com/p/DeyP45Qhsh_/" target="_blank" rel="noopener" aria-label="펭귄 — 인스타그램 원문 게시물"><img src="assets/img/latte-penguin.jpg" alt="펭귄 라떼아트 — 원을 앞으로 밀어 만든 타원형 바탕에 에칭으로 부리와 날개를 그린 잔" width="1080" height="1080" loading="lazy" decoding="async"></a>
         <figcaption><b>펭귄</b><span>원을 밀어 만든 타원형 캔버스 + 에칭</span></figcaption>
       </figure>
-      <figure class="reveal" data-delay="120">
-        <a class="gallery__item" href="https://www.instagram.com/p/DeomYLUBYED/" target="_blank" rel="noopener" aria-label="곰 라떼아트 — 인스타그램 원문 게시물"><img src="assets/img/latte-bear.jpg" alt="곰 라떼아트 — 하트인하트로 입 주변 볼륨을 잡고 에칭으로 표정을 그린 잔" width="1080" height="1080" loading="lazy" decoding="async"></a>
+      <figure class="reveal">
+        <a class="gallery__item" href="https://www.instagram.com/p/DeomYLUBYED/" target="_blank" rel="noopener" aria-label="곰 — 인스타그램 원문 게시물"><img src="assets/img/latte-bear.jpg" alt="곰 라떼아트 — 하트인하트로 입 주변 볼륨을 잡고 에칭으로 표정을 그린 잔" width="1080" height="1080" loading="lazy" decoding="async"></a>
         <figcaption><b>곰</b><span>하트인하트로 잡은 입체 + 에칭 표정</span></figcaption>
       </figure>
-      <figure class="reveal">
-        <a class="gallery__item" href="https://www.instagram.com/p/DejA13kBg6F/" target="_blank" rel="noopener" aria-label="장미 라떼아트 — 인스타그램 원문 게시물"><img src="assets/img/latte-rose.jpg" alt="장미 라떼아트 — 9번의 푸어링 분배로 잎사귀와 줄기, 꽃송이를 그린 고난도 패턴의 잔" width="1080" height="1080" loading="lazy" decoding="async"></a>
-        <figcaption><b>장미</b><span>9번의 푸어링 분배 · ++난이도</span></figcaption>
-      </figure>
       <figure class="reveal" data-delay="60">
-        <a class="gallery__item" href="https://www.instagram.com/p/DeYIWl8hUKt/" target="_blank" rel="noopener" aria-label="로제타 라떼아트 — 인스타그램 원문 게시물"><img src="assets/img/latte-rosetta.jpg" alt="로제타 라떼아트 — 결하트에서 뒤로 빠져 만든 결의 잔" width="1080" height="1080" loading="lazy" decoding="async"></a>
-        <figcaption><b>로제타</b><span>결하트에서 뒤로 빠지면 로제타</span></figcaption>
+        <a class="gallery__item" href="https://www.instagram.com/p/DelQOzNh2p2/" target="_blank" rel="noopener" aria-label="할로윈 유령 — 인스타그램 원문 게시물"><img src="assets/img/latte-ghost.jpg" alt="할로윈 유령 라떼아트 — 유령과 마녀 고양이를 에칭으로 그린 잔" width="1080" height="1080" loading="lazy" decoding="async"></a>
+        <figcaption><b>할로윈 유령</b><span>유령과 마녀 고양이, 에칭 드로잉</span></figcaption>
       </figure>
       <figure class="reveal" data-delay="120">
-        <a class="gallery__item" href="https://www.instagram.com/p/Dd77olohWkC/" target="_blank" rel="noopener" aria-label="로제타+튤립 라떼아트 — 인스타그램 원문 게시물"><img src="assets/img/latte-rosetta-tulip.jpg" alt="로제타+튤립 라떼아트 — 로제타 결에 튤립 스택을 얹은 잔" width="1080" height="1080" loading="lazy" decoding="async"></a>
-        <figcaption><b>로제타+튤립</b><span>로제타 결 + 튤립 스택</span></figcaption>
+        <a class="gallery__item" href="https://www.instagram.com/p/DegEbuWBqZb/" target="_blank" rel="noopener" aria-label="드라큘라 — 인스타그램 원문 게시물"><img src="assets/img/latte-dracula.jpg" alt="드라큘라 캐릭터 에칭 라떼아트 — 타원형 바탕에 에칭으로 눈과 송곳니를 그린 잔" width="1080" height="1080" loading="lazy" decoding="async"></a>
+        <figcaption><b>드라큘라</b><span>타원형 바탕에 그린 캐릭터</span></figcaption>
       </figure>
+    </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section section--reviews" id="reviews" aria-label="수강생 후기">
+    <div class="wrap">
+      <header class="section-head section-head--row reveal">
+        <div>
+          <p class="eyebrow">Reviews</p>
+          <h2 class="h2">수업을 들은 분들이<br class="br-d"> 남긴 말.</h2>
+        </div>
+        <p class="section-head__note">네이버 스마트스토어 실제 구매 후기<br><span class="note-sub">평점 4.89 · 후기 9건 (5점 8 · 4점 1)</span></p>
+      </header>
+      <div class="reviews">
+        <figure class="review reveal">
+          <blockquote>진짜 자세히 알려주시고 안되는 이유도 알려주셔서 너무 즐겁게 배운거 같아요!! 영상도 찍어주시고 필기도 할 수 있게 해주셔서 더 이해가 잘되고 금방 배울 수 있던거 같습니다!…</blockquote>
+          <figcaption>26.08.26 · 1회 수강</figcaption>
+        </figure>
+        <figure class="review reveal" data-delay="60">
+          <blockquote>너무너무 좋아요 수업 듣고 왜 아트가 안 나오지? 했던 의문점도 풀렸습니다! 수업 한번 듣는다고 크게 달라지려나? 했는데 많이 좋아졌습니다…</blockquote>
+          <figcaption>26.05.18 · 1회 수강</figcaption>
+        </figure>
+        <figure class="review reveal">
+          <blockquote>2회 수업 들으면서 평소 궁금했던것들에 대해 많이 알게 됐어요. 1회만 듣기에는 아쉽고 짧게 느껴질 걸 같아요</blockquote>
+          <figcaption>26.04.22 · 2회 수강</figcaption>
+        </figure>
+        <figure class="review reveal" data-delay="60">
+          <blockquote>왜 안되는지를 알게 되고 어떻게 연습해야할지를 알것같아서 도움이 많이 됐습니다</blockquote>
+          <figcaption>26.09.10 · 1회 수강</figcaption>
+        </figure>
+      </div>
+      <p class="reviews__more reveal"><a class="btn btn--ghost" href="https://smartstore.naver.com/woodentamper/products/11084186930" target="_blank" rel="noopener">스마트스토어 전체 후기 보기<span aria-hidden="true">↗</span></a></p>
     </div>
   </section>
 
@@ -782,6 +851,11 @@
     <p class="footer-copy">© <span id="year">2026</span> woodenTAMPER. All rights reserved.</p>
   </div>
 </footer>
+
+<div class="mobar" id="moBar">
+  <a class="mobar__btn mobar__btn--book" href="https://smartstore.naver.com/woodentamper" target="_blank" rel="noopener">클래스 예약</a>
+  <a class="mobar__btn" href="#inquiry">섭외·문의</a>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
