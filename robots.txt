@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# 개인 아카이브(수상·심사·저서 도식 사진) 검색 미노출 경로 — 색인 차단
+Disallow: /assets/archive-vault-20261130/
+
 Sitemap: https://woodentamper.github.io/sitemap.xml
