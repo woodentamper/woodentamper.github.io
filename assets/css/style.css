@@ -462,6 +462,33 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .card__price em{
   margin-left:auto;font-style:normal;font-size:11.5px;letter-spacing:.08em;color:#8C7C69;
 }
+/* 세 단계 가격 (티칭 트레이닝) */
+.card__tiers{
+  list-style:none;margin:20px 0 0;padding:0;
+  border-top:1px solid var(--paper-line);
+}
+.card__tiers li{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  padding:9px 0;border-bottom:1px solid var(--paper-line);
+}
+.tier__label{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tier__name{
+  display:flex;align-items:center;gap:6px;
+  font-family:var(--serif-kr);font-size:13.5px;font-weight:600;line-height:1.45;
+  letter-spacing:-.01em;color:#171310;
+}
+.tier__badge{
+  font-family:var(--sans);font-size:9px;font-weight:500;letter-spacing:.06em;line-height:1.5;
+  color:var(--brass-deep);border:1px solid rgba(156,116,64,.42);padding:0 4px;white-space:nowrap;
+}
+.tier__meta{font-size:11px;letter-spacing:.04em;color:#8C7C69}
+.tier__amount{
+  flex:none;white-space:nowrap;
+  font-family:var(--serif);font-size:clamp(18px,1.7vw,21px);line-height:1;letter-spacing:.01em;
+  color:var(--brass-deep);
+}
+.tier__amount small{font-family:var(--sans);font-size:11px;color:#5C5247;margin-left:2px}
+.card__note{margin-top:10px;font-size:11.5px;line-height:1.7;color:#8C7C69}
 .card__desc{margin-top:18px;font-size:14px;line-height:1.8;color:#544A40}
 .card__list{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 14px}
 .card__list li{
