@@ -650,6 +650,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .section--signature{background:var(--ink-2);border-top:1px solid var(--line-soft)}
 .section--signature .body-lg{color:#DDD3C7}
 .sig-lead{max-width:62ch;margin-top:18px}
+/* 좁은 폰(≤380px)에서도 쉼표 뒤 두 줄 유지 — 30px에서는 둘째 줄(321.5px)이 360px 화면의 본문 폭(320px)을 1.5px 넘겨 '마세요.'만 셋째 줄로 떨어짐 */
+@media (max-width:380px){.section--signature .h2{font-size:clamp(24px,7.8vw,30px)}}
 .sig-grid{
   display:grid;grid-template-columns:1fr 1fr;
   gap:clamp(16px,2.4vw,26px);
