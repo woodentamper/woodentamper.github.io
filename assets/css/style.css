@@ -705,6 +705,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .sig__list li::before{content:"";position:absolute;left:0;top:.78em;width:4px;height:1px;background:var(--brass)}
 .sig__note{margin-top:14px;font-size:12px;line-height:1.75;color:var(--muted)}
 .sig__actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:22px}
+/* 카드 1은 버튼 3개 — 좁아지면 예약(강조)이 한 줄 전폭, 메일·문자 보조 버튼이 반씩 나란히 */
+@media (max-width:1080px){
+  .sig__actions .btn--brass{flex:1 1 100%}
+  .sig__actions .btn--ghost{flex:1 1 calc(50% - 4px)}
+}
 
 /* ---------- gallery ---------- */
 .section--gallery{background:var(--ink-4);padding-bottom:0}
@@ -1096,6 +1101,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .inq-field:last-child{border-bottom:0}
   .inq-btns .btn{flex:1 1 100%}
   .sig__actions .btn{flex:1 1 100%}
+  /* 카드 1 — 스마트스토어 예약은 한 줄 전폭, 메일·문자 보조 버튼은 반씩 나란히 */
+  .sig__actions .btn--ghost{flex:1 1 calc(50% - 4px)}
 }
 @media (max-width:420px){
   .hero__actions .btn{flex:1 1 100%}
