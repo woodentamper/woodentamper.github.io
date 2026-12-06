@@ -7,7 +7,7 @@
 ## 구성
 
 ```
-index.html                 전체 페이지 (Hero / Story / Class / Instructor / Books / Gallery / Reviews / Video / Location)
+index.html                 전체 페이지 (Hero / Story / Class / Instructor / Books / Signature / Gallery / Reviews / Video / Location)
 favicon.png                파비콘
 robots.txt, sitemap.xml    검색엔진 수집용 (주소: https://woodentamper.github.io/)
 .nojekyll                  GitHub Pages에서 Jekyll 처리 없이 그대로 서빙
@@ -27,6 +27,7 @@ assets/img/                사진·로고·지도·OG 이미지
 | Class | 스마트스토어 실제 상품 7종 — 원포인트 60분 60,000원 · 1:1 맞춤형 120분 100,000원(2회 190,000 / 3회 280,000 / 4회 370,000 / 5회 450,000 / 10회 850,000) · 에칭 원데이 60,000원 · 커피(핸드드립) 원데이 60,000원 · 라떼아트 강사 1:1 티칭 트레이닝 **세 단계** — 원데이 점검반 2시간 1회 150,000원 / 원데이 실전반 3시간 1회 200,000원 / 정규반 2시간 × 3회 400,000원(추천), 추가 1회 2시간 130,000원(원데이 수강자 전용) · 호주워홀 HRUMEL 원데이 150,000원(3회 450,000 / 6회 600,000) · 솜씨당 할인가 |
 | Instructor | 김지훈 경력·수상·심사·기획·강의·저서·자격 3그룹 26줄(마스터 이력서 2026-09-13 + 이후 확정 이력 기준), 사진 3종 |
 | Books | 『커피스터디 플러스』(2016 초판 · 2025 2판 3쇄, 공저) · 《당신만의 칵테일을 만드세요》(2025, 저서) |
+| Signature | 2026-12-06 추가 — **시그니처 메뉴 개발** 1:1 맞춤 컨설팅 299,000원(1종 기준 / 매장 여건 상담 · 단독 레시피 1종 설계 · 정밀 레시피북 PDF · 잔당 원가 계산서 · 제조 시연 영상 · 1회 무료 수정 · 비공개 유지) 메일·문자 문의 버튼 + **시그니처 음료 레시피북 4종 PDF** 10,000원(듀얼밀크 판단라떼 · 숙성우유 티인퓨전 화이트쇼콜라 · 리치밀크 버터스카치 · 스노우캡 윈터커피) 스마트스토어 상품 `13929878852` 구매 버튼 |
 | Gallery | **탭 2개** — ① 푸어링 6점(결하트 · 튤립 · 로제타 · 스완 · 장미 · 로제타+튤립) ② 에칭 6점(우사기 캐릭터 에칭 · 닭 · 펭귄 · 곰 · 유령 · 잭오랜턴). 2026-11-29 지훈 님 지시로 인스타그램(@woodentamper) 게시물에서 사진·이름·설명을 가져와 채웠고, 사진을 누르면 원문 게시물로 이동. 같은 날 지훈 님이 지정한 3점(튤립 `/p/DcQJrcah9se/` · 결하트 `/p/DbstFWthRN_/` · 스완 `/p/DcgcIHghNPN/`)으로 사진·설명·링크를 2차 교체. 2026-11-30 인스타 최근 100개 원문 기준으로 에칭 2점 이름 교정(`아기 오리`→`닭` `/p/DevZAZEh3ZW/`, `드라큘라`→`잭오랜턴` `/p/DeMLEidBDR4/`, `할로윈 유령`→`유령` `/p/DelQOzNh2p2/`) |
 | Reviews | 2026-11-29 추가 — 네이버 스마트스토어 120분 클래스(상품 `11084186930`) 실제 구매 후기 4건 원문 + 평점 4.89(9건) 표기. 하단에 전체 후기 링크 |
 | Video Archive | 탭 3개 — 라떼아트 스킬(유튜브 6편) · 디자인별 모아보기(유튜브 10편) · 커피TV 3분 라떼아트(25편: 시즌1 6 / 시즌2 13 / 시즌2-1 4 / 핵심 2) |
@@ -66,6 +67,8 @@ python3 -m http.server 8765
 | `latte-*.jpg` | 라떼아트 작품 — 갤러리 사진은 인스타그램 `@woodentamper` 원문 게시물 원본(`/media/?size=l`, 1080×1080). 2026-11-29 추가: `latte-tulip.jpg`(튤립 `/p/DcQJrcah9se/`, 8월 19일) · `latte-swan-ig.jpg`(스완 `/p/DcgcIHghNPN/`, 8월 26일) · `latte-heart.jpg`(결하트 `/p/DbstFWthRN_/`, 8월 6일) · `latte-duck.jpg`(닭 `/p/DevZAZEh3ZW/`, 2026-10-20) · `latte-ghost.jpg`(유령 `/p/DelQOzNh2p2/`, 2026-10-16) · `latte-dracula.jpg`(유령 `/p/DegEbuWBqZb/`, 2026-10-14 — 지금은 미사용). 2026-11-30 추가: `latte-jackolantern.jpg`(잭오랜턴 `/p/DeMLEidBDR4/`, 2026-10-07, 2102px 원본을 1080으로 축소). `latte-swan.jpg`는 스토리 섹션용 지훈 님 기존 촬영본 |
 | `book-cocktail.jpg` | 《당신만의 칵테일을 만드세요》 표지 |
 | `book-coffeestudy.jpg` | 『커피스터디 플러스』 라떼아트 파트 내지 |
+| `signature-pandan.jpg` | 2026-12-06 추가 — 시그니처 메뉴 개발 대표 사진(판단라떼). `documents/signature-consulting-detail-v2/thumb_01.jpg`(1000×1000)를 900×900·JPEG q84로 웹 최적화 |
+| `signature-snowcap.jpg` | 2026-12-06 추가 — 레시피북 대표 사진(스노우캡 윈터커피). `documents/signature-recipe-4-pack-detail/thumb_01.jpg`(1000×1000)를 900×900·JPEG q84로 웹 최적화 |
 | `map.jpg` | 네이버 지도 약도 — 화곡역 5번 출구부터 매장까지, `우든탬퍼` 표지 잘림 없음 |
 | `og-class.jpg` | SNS 공유용 카드 이미지(1200×630) |
 

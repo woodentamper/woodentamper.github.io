@@ -44,7 +44,7 @@
       if (e.key === 'Escape' && !menu.hidden) { closeMenu(); toggle.focus(); }
     });
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 960 && !menu.hidden) closeMenu();
+      if (window.innerWidth > 1080 && !menu.hidden) closeMenu();
     });
   }
 
