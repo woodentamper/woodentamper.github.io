@@ -109,6 +109,15 @@ python3 tools/subset-fonts.py --check   # 기존 폰트만 검증(빠진 글자 
    <span class="nowrap">유량·유속·낙차</span>
    ```
 
+## 검수 기록 (2026-12-06 · 시그니처 섹션 제목 교체)
+
+지훈 님이 확정한 문구로 `#signature` 섹션 제목을 교체했습니다(커밋 `3d2b235`).
+
+- `매장에 남는 한 잔을, 대신 만들어 드립니다.` → **`새 메뉴 낼 때마다, 혼자 머리 싸매지 마세요.`** (본문·가격·카드는 그대로)
+- 서체: 새 문구 글자를 넣어 `python3 tools/subset-fonts.py` 재생성 — 사이트 581자 · 안전 글자 포함 599자, Noto Sans KR · Noto Serif KR 누락 0, Cormorant(라틴 전용) 누락 0. 서브셋 크기 `notosanskr 105.7KB` · `notoserifkr 205.1KB` · `cormorant 41.8KB`.
+- 검증(라이브): HTML 소스에 새 문구 반영 확인. 1920px — `br-d`로 `새 메뉴 낼 때마다,` / `혼자 머리 싸매지 마세요.` 두 줄. 390px — 한글 `word-break:keep-all`로 `새 메뉴 낼 때마다, 혼자` / `머리 싸매지 마세요.` 두 줄, 가로 스크롤 0(`scrollWidth 390`), 제목 상자 350px 안에 넘침 0, 서체 이탈 없음(Noto Serif KR).
+- 증거: `handoffs/✍️-우든탬퍼-사이트-시그니처-훅-교체-배포/evidence/`(`desktop1920-signature.png` · `mobile390-signature-viewport.png` · `mobile390-signature-full.png`).
+
 ## 검수 기록 (2026-12-06 · 시그니처 메뉴 개발 · 레시피북 4종 추가)
 
 지훈 님 지시로 1:1 시그니처 메뉴 개발(299,000원)과 시그니처 음료 레시피북 4종 PDF(10,000원)를 **기존 내용은 그대로 두고** 새 섹션(`#signature`)으로 추가했습니다.
