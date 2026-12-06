@@ -226,6 +226,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 .mobile-menu__foot p{margin-top:20px;font-size:13px;color:var(--muted)}
 .mobile-menu__foot .btn{width:100%}
+@media (max-height:1100px){
+  /* 메뉴 10개(2026-12-06 시그니처 추가) — 짧은 화면에서도 하단 예약 버튼까지 한 화면에 */
+  .mobile-menu{padding-top:96px}
+  .mobile-menu nav a{padding:10px 0;font-size:clamp(22px,5.6vw,28px)}
+  .mobile-menu__foot p{margin-top:14px}
+}
 
 /* ---------- hero ---------- */
 .hero{
