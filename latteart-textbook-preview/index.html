@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex, nofollow">
+<title>에칭 전, 우유를 읽는 법 | woodenTAMPER</title>
+<style>
+@font-face{font-family:"Noto Serif KR";src:url("fonts/noto-serif-kr-subset.woff2") format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Sans KR";src:url("fonts/noto-sans-kr-subset.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{--paper:#f8f5ee;--card:#fffdf8;--ink:#35271f;--muted:#685f54;--line:#d9d3c7;--green:#38594c;--wash:#e6ede4;--serif:"Noto Serif KR",Georgia,"Times New Roman",serif;--sans:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+:lang(ko){word-break:keep-all}
+h1,h2,h3,p,figure,fieldset,ol,ul{margin:0}
+h1,h2{font-family:var(--serif);letter-spacing:-.045em;line-height:1.24}
+h1{font-size:clamp(42px,5vw,68px);margin:18px 0 20px}
+h1 span{display:block}h1 span+span{color:var(--green)}
+h2{font-size:clamp(27px,3vw,40px);text-wrap:balance}
+h3{font-size:18px;line-height:1.45}
+small,.small{font-size:14px;color:var(--muted);line-height:1.55}
+button,input{font:inherit;color:inherit;accent-color:var(--green)}
+button,a,label,input{cursor:pointer;touch-action:manipulation}
+button,a{min-height:44px;min-width:44px}
+button{background:transparent;border:0;padding:0 14px;font-size:14px;font-weight:650;border-radius:6px}
+a{color:inherit;text-decoration:none}
+:focus-visible,label:has(input:focus-visible){outline:3px solid #a5571d;outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(1080px,calc(100% - 80px));margin:auto}
+.row,.head,.cap,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pair{justify-content:flex-start}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.grid>*{min-width:0}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.head{min-height:76px}
+.logo{font:700 23px var(--serif);letter-spacing:-.055em}
+.chapter{font-size:14px;border-left:1px solid var(--line);margin-left:10px;padding-left:22px;color:var(--muted)}
+.switch{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:9px;background:#efede5}
+.switch button{flex:1;padding:0 10px;white-space:nowrap}
+.switch [aria-pressed=true],.solid{background:var(--green);color:white}
+.kicker{color:var(--green);letter-spacing:.12em;font-size:13px;font-weight:750;display:flex;gap:12px;align-items:center}
+.kicker:before{content:"";width:34px;height:2px;background:currentColor}
+.hero{padding:62px 0;align-items:center;grid-template-columns:1.12fr 1fr;gap:6%}
+.lead{max-width:31em;color:var(--muted);font-size:17px;text-wrap:pretty}
+.by{margin-top:24px;font-size:14px}
+.by span+span{margin-left:12px;border-left:1px solid var(--line);padding-left:12px;color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px}
+.goals{background:#304e42;color:#fffdf4;padding:32px 36px;border:0}
+.goals h2{font-size:24px;margin-bottom:20px;letter-spacing:-.025em}
+.goals a{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:12px;padding:19px 0;border-top:1px solid #6b8174}
+.goals a:last-child{padding-bottom:0}
+.goals i,.num,.point:before{font:italic 26px var(--serif);color:var(--green)}
+.goals i,.goals a:after{color:#d4e2c6}
+.goals a:after{content:"↓";font-size:19px}
+.goals a:focus-visible{outline-color:white}
+section{padding:52px 0;border-top:1px solid var(--line)}
+.title{display:flex;align-items:baseline;gap:18px;margin-bottom:14px}
+.num{font-size:24px;flex:none}.mini{display:none}
+.intro{max-width:50em;color:var(--muted);margin-bottom:24px}
+.outline{border:1px solid #a9aea1;color:var(--green);background:var(--card)}
+.cap{margin-bottom:20px;flex-wrap:wrap}
+#controls{margin-top:14px}.control{padding:12px 0 10px;border-top:1px solid var(--line)}
+.control:last-child{padding-bottom:0}
+.control label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;flex:1}
+output{color:var(--green);font:700 23px var(--serif);white-space:nowrap}
+input[type=range]{width:100%;height:44px;margin:0;display:block;background:transparent;appearance:none;-webkit-appearance:none;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(to right,var(--green) var(--fill),#deded3 var(--fill))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;background:var(--green);border:3px solid white;border-radius:50%;box-shadow:0 0 0 1px var(--green);margin-top:-9px}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:#deded3}
+input[type=range]::-moz-range-progress{background:var(--green);height:6px}
+input[type=range]::-moz-range-thumb{background:var(--green);border:3px solid white;border-radius:50%;width:18px;height:18px;box-shadow:0 0 0 1px var(--green)}
+[data-level="0"]{--tone:#305943;--tint:#e1ecdf}
+[data-level="1"]{--tone:#804c09;--tint:#f9eacb}
+[data-level="2"]{--tone:#913b29;--tint:#f7e0d6}
+.badge{display:inline-block;border-radius:20px;padding:4px 10px;background:var(--tint);color:var(--tone);font:700 13px/1.45 sans-serif;white-space:nowrap}
+#report{background:#f0f1e9}
+#report .badge{background:var(--tone);color:white;padding:6px 14px;font-size:15px}
+.callout{background:var(--card);border-radius:10px;padding:18px 20px;border-left:4px solid var(--tone)}
+.callout b{color:var(--tone);font-size:14px}
+.callout p+b{display:block;margin-top:10px}
+.metric{margin-top:17px}
+.metric .row{font-size:15px;font-weight:700}
+.metric .row span{color:var(--tone);text-align:right;font-size:14px}
+.bar{height:7px;background:#d9ddcf;margin:8px 0;border-radius:8px;overflow:hidden}
+.bar div{height:100%;background:var(--tone,var(--green));border-radius:inherit;transition:width .16s}
+.note{margin-top:16px;font-size:14px;color:var(--muted)}
+.sound{background:var(--ink);color:var(--card);border:none}
+.sound .kicker{color:#e6decf}
+.time{font:italic clamp(50px,5.8vw,78px)/1.2 var(--serif);margin:16px 0;letter-spacing:-.045em}
+.sound small{color:#e6decf;display:block;margin-top:16px}
+.player{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:30px;align-items:center;margin-bottom:26px}
+.screen{background:#1b130e;border-radius:12px;overflow:hidden;aspect-ratio:1080/1600}
+.screen video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;background:#1b130e}
+.player .kicker{margin-bottom:10px}
+.player h3{font:700 clamp(22px,2.4vw,30px)/1.3 var(--serif);letter-spacing:-.03em}
+.player-copy>p{margin-top:10px}
+.jumps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 4px}
+.jump{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);text-align:left;min-height:60px}
+.jump b{font:700 21px/1.2 var(--serif);letter-spacing:-.03em;color:var(--green)}
+.jump span{font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.4}
+.jump:hover{border-color:var(--green)}
+.clipbar{display:flex;align-items:baseline;gap:8px}
+.clipbar output{font-weight:700;color:var(--green);font-variant-numeric:tabular-nums}
+.points{list-style:none;padding:0;counter-reset:point}
+.point{position:relative;counter-increment:point;padding-left:50px}
+.point:before{content:counter(point,decimal-leading-zero);position:absolute;left:0;top:0}
+.point+.point{margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+.point+.point:before{top:22px}
+.point p{margin-top:5px;color:var(--muted)}
+.study{margin-top:28px;align-items:center}
+.photo{background:#ebe7dc;border-radius:12px;overflow:hidden}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+#fallback{padding:38px 24px;text-align:center;border:1px dashed #a69f8f;border-radius:12px}
+#fallback p{margin:12px 0}
+figcaption{margin-top:14px}
+figcaption small{display:block}
+.quiz,.tasks{display:grid;gap:16px}
+.quiz{grid-template-columns:repeat(3,1fr)}
+fieldset{min-width:0}
+.quiz .box{padding:23px}
+legend{padding:0;font-weight:700;width:100%;line-height:1.5;float:left;margin-bottom:16px}
+legend+.option{clear:both}
+legend .num{display:block;margin-bottom:6px}
+.option{display:flex;align-items:center;gap:12px;min-height:52px;border:1px solid var(--line);border-radius:9px;padding:10px 13px;background:var(--card);font-size:15px}
+.option+.option{margin-top:8px}
+.option:has(:checked){border-color:var(--green);background:var(--wash)}
+.option input{flex:none;margin:0;width:20px;height:20px}
+.feedback{margin-top:15px;font-size:15px}
+.feedback b{display:block;color:var(--tone)}
+.score{font-weight:700;color:var(--green);white-space:nowrap}
+.tasks{grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.tasks .option{margin:0;min-height:64px}
+.next{padding:28px;background:var(--wash);border-radius:14px}
+.next p{margin-top:8px;font-size:19px;font-weight:650}
+footer{padding:28px 0 40px}
+footer .logo{font-size:20px}
+@media(hover:hover){button:hover,.option:hover{box-shadow:inset 0 0 0 2px #718979}.goals a:hover{text-decoration:underline;text-underline-offset:5px}}
+@media(max-width:950px){
+.wrap{width:calc(100% - 48px)}.grid{gap:20px}.box{padding:22px}.quiz{grid-template-columns:1fr}.chapter{margin:0;padding-left:12px}.hero{padding:40px 0}
+}
+@media(max-width:760px){
+.wrap{width:calc(100% - 36px)}.head{min-height:68px;gap:5px}.head .pair{display:block}.logo{font-size:20px}.chapter{display:block;border:0;padding:0;font-size:12px;line-height:1.4}.switch button{padding:0 10px}
+.grid,.tasks{grid-template-columns:1fr}.hero{padding:32px 0;gap:24px}h1{font-size:clamp(36px,10.6vw,52px);margin:12px 0 14px}.lead{font-size:16px}.by{margin-top:14px}.goals h2{font-size:21px;margin-bottom:14px}.goals a{padding:13px 0;gap:9px;grid-template-columns:31px 1fr auto;font-size:15px}.goals i{font-size:22px}
+section{padding:34px 0}.title{gap:10px}.num{font-size:20px}.box,.quiz .box{padding:19px}.cap{gap:8px;margin-bottom:14px}.cap .title{margin:0}.intro{margin-bottom:18px}.study{gap:24px}.control{padding:9px 0}.mini:not(:empty){display:block;margin:8px 0;color:var(--tone);font-size:14px}.control label{gap:6px}.badge{padding:3px 7px;font-size:12px}output{font-size:20px}.callout{padding:14px}.point{padding-left:41px}.next{padding:20px}.tasks .option{min-height:54px}footer.row{align-items:flex-start;flex-direction:column}
+.player{grid-template-columns:1fr;gap:18px}.screen{max-width:330px;margin:0 auto}.jump{padding:9px 12px;min-height:56px}.jump b{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar div{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap head">
+  <div class="pair"><strong class="logo">woodenTAMPER</strong><span class="chapter" data-en="01 / Milk for Etching">01 / 에칭을 위한 우유</span></div>
+  <div class="switch" role="group" aria-label="한국어 / English">
+    <button lang="ko" aria-label="한국어" aria-pressed="true" id="ko">KO</button>
+    <button lang="en" aria-label="English" aria-pressed="false" id="en">EN</button>
+  </div>
+</div>
+</header>
+<main class="wrap">
+<div class="hero grid">
+  <div>
+    <div class="kicker" data-en="LATTE ART / CHAPTER 01">라떼아트 교과서 / 제01장</div>
+    <h1><span data-en="Reading the Milk">에칭 전,</span><span data-en="Before You Etch">우유를 읽는 법</span></h1>
+    <p class="lead" data-en="Before you draw the cat’s face, look at the edge of the white shape. A soft edge makes it hard to draw a crisp line.">고양이의 표정을 그리기 전, 흰 면의 가장자리를 보세요. 바탕이 흐리면 가는 선도 흐려집니다.</p>
+    <div class="by"><span data-en="Jihoon Kim">김지훈</span><span data-en="Barista and instructor for 16+ years">바리스타 겸 강사 경력 16년 이상</span></div>
+  </div>
+  <nav class="box goals" aria-labelledby="goals">
+    <h2 id="goals" data-en="What you’ll learn">이 장의 학습 목표</h2>
+    <a href="#lab"><i>01</i><span data-en="Adjust spout height, flow and cup tilt to keep the white shape round.">낙차와 유속, 컵 각도를 조절해 둥근 바탕을 만듭니다.</span></a>
+    <a href="#steam"><i>02</i><span data-en="Listen for the tone to soften and check the milk temperature.">스팀 소리가 둥글어지는 순간을 듣고 온도계로 확인합니다.</span></a>
+    <a href="#observe"><i>03</i><span data-en="Tell the poured shape from the fine lines added by etching.">푸어링으로 만든 면과 에칭으로 더한 선을 구별합니다.</span></a>
+  </nav>
+</div>
+<section id="lab" aria-labelledby="labTitle">
+  <div class="title"><i class="num">01</i><h2 id="labTitle" data-en="Pouring simulator">실전 파라미터 진단 시뮬레이터</h2></div>
+  <p class="intro" data-en="Start by raising the spout. Change one setting at a time and compare the advice.">먼저 낙차를 높여 보세요. 한 번에 한 항목씩 바꾸며 교정법을 비교합니다.</p>
+  <div class="grid">
+    <div class="box">
+      <div class="cap"><h3 data-en="Your settings">실습 설정</h3><button id="reset" class="outline" data-en="Restore defaults">기본값으로 되돌리기</button></div>
+      <p class="small" data-en="These teaching guidelines come from classroom experience. The results are estimates, not sensor readings.">강의 경험을 바탕으로 만든 학습용 판정 규칙입니다. 센서로 측정한 결과는 아닙니다.</p>
+      <div id="controls"></div>
+    </div>
+    <div class="box" id="report">
+      <div class="cap" role="status"><h3 data-en="Overall result">종합 진단</h3><span class="badge" id="status"></span></div>
+      <div class="callout" aria-live="polite" aria-atomic="true">
+        <b data-en="What’s happening">지금 보이는 원인</b><p id="cause"></p>
+        <b data-en="Try this now">바로 할 교정</b><p id="action"></p>
+      </div>
+      <div id="metrics"></div>
+      <p class="note" data-en="Bar length shows your setting within its range. Read the labels for the assessment.">막대 길이는 설정 범위 안에서의 위치입니다. 판정은 각 항목의 문구로 확인하세요.</p>
+    </div>
+  </div>
+  <p class="note" data-en="Flow and volume go together. The amount you pour affects the size of the design. Aim for a steady pour and an even rhythm.">유량과 유속은 함께 봅니다. 그림의 크기는 붓는 양에 따라 달라집니다. 유량과 박자를 일정하게 유지하세요.</p>
+</section>
+<section id="steam" aria-labelledby="steamTitle">
+  <div class="title"><i class="num">02</i><h2 id="steamTitle" data-en="Steam sound and timing">스팀 소리와 타이밍</h2></div>
+  <figure class="box player" aria-labelledby="clipTitle">
+    <div class="screen">
+      <video id="steamClip" controls playsinline preload="metadata" width="1080" height="1920" aria-describedby="clipNote">
+        <source src="steam_clip_ep1.mp4" type="video/mp4">
+        <p data-en="This browser can’t play the clip. Open steam_clip_ep1.mp4 from the same folder.">이 브라우저에서는 영상을 재생할 수 없습니다. 같은 폴더의 steam_clip_ep1.mp4를 열어 보세요.</p>
+      </video>
+    </div>
+    <div class="player-copy">
+      <div class="kicker" data-en="REFERENCE CLIP / 58.2 s">기준 영상 / 58.2초</div>
+      <h3 id="clipTitle" data-en="Hear the moment the tone turns">음색이 꺾이는 순간을 들어 보세요</h3>
+      <p class="small" data-en="Tap a marker to jump to that point and play.">시점 버튼을 누르면 그 지점으로 이동해 바로 재생합니다.</p>
+      <div class="jumps" role="group" aria-labelledby="clipTitle">
+        <button type="button" class="jump" data-at="18.8"><b data-en="18.8 s">18.8초</b><span data-en="Steam starts">스팀 시작</span></button>
+        <button type="button" class="jump" data-at="42.25"><b data-en="42.25 s">42.25초</b><span data-en="Just before the change">꺾임 직전 구간</span></button>
+        <button type="button" class="jump" data-at="42.85"><b data-en="42.85 s">42.85초</b><span data-en="The tone softens">음색이 꺾이는 지점</span></button>
+        <button type="button" class="jump" data-at="46.6"><b data-en="46.6 s">46.6초</b><span data-en="Replay marker">다시 듣기 표시</span></button>
+      </div>
+      <p class="small clipbar"><span data-en="Now playing">현재 위치</span><output id="clipTime" for="steamClip">0.0 / 58.2초</output></p>
+      <p class="small" id="clipNote" data-en="Verified points only: steam rises at 18.8 s, and the 2.9–3.4 kHz band drops 4.17 dB across 42.85 s while overall level stays almost the same. The video shows no thermometer reading.">검증된 지점만 담았습니다. 18.8초에 스팀이 시작되고, 42.85초를 경계로 2.9~3.4 kHz 대역이 4.17 dB 줄면서 전체 음량은 거의 그대로입니다. 영상에 온도계 수치는 나오지 않습니다.</p>
+    </div>
+  </figure>
+  <div class="grid study">
+    <div class="box sound">
+      <div class="kicker" data-en="IN THE REFERENCE VIDEO">기준 영상에서 들을 지점</div>
+      <div class="time" data-en="Around 42.85 s">42.85초 전후</div>
+      <h3 data-en="2.9–3.4 kHz band / -4.17 dB">2.9~3.4 kHz 대역 / -4.17 dB</h3>
+      <p style="margin-top:16px" data-en="As the sound builds, listen for the sharp edge to soften. The overall volume doesn’t drop.">피처 안에서 소리가 커지다가 날카로운 음색이 한풀 꺾여 둥글어집니다. 전체 음량이 작아지는 건 아닙니다.</p>
+      <small data-en="The thermometer reading wasn’t verified on screen. This timestamp doesn’t tell you the milk temperature.">영상에서 온도계 수치는 확인되지 않았습니다. 이 시점만으로 우유 온도를 알 수 없습니다.</small>
+    </div>
+    <ol class="points">
+      <li class="point"><h3 data-en="Mark the change yourself">내가 들은 순간 표시하기</h3><p data-en="Watch a thermometer as you steam. Note the reading when you hear the change. Use 55–60 °C as a guide and check the texture too.">온도계를 보며 스팀을 넣고 음색이 바뀌는 순간의 온도를 직접 기록하세요. 약 55~60℃를 기준으로 질감도 함께 봅니다.</p></li>
+      <li class="point"><h3 data-en="Mix for 3–4 seconds">믹싱 3~4초</h3><p data-en="Aim for about 1 cm of foam. Milk and fine, even bubbles should flow together. Mix with the espresso to prepare the surface.">거품은 약 1cm를 기준으로 합니다. 고운 거품과 우유가 한 덩어리로 흐르는지 보고 에스프레소와 섞어 바탕을 준비하세요.</p></li>
+      <li class="point"><h3 data-en="Finish within about 30 seconds">스팀 후 약 30초 안에 완성</h3><p data-en="Start counting when steaming ends. Pour the base first, then add the lines while the surface is still even.">스팀이 끝난 순간부터 시간을 봅니다. 푸어링으로 바탕을 만들고 표면이 고를 때 에칭으로 선을 더하세요.</p></li>
+    </ol>
+  </div>
+</section>
+<section id="observe" aria-labelledby="observeTitle">
+  <div class="title"><i class="num">03</i><h2 id="observeTitle" data-en="Read the finished cup">실전 결과 관찰</h2></div>
+  <div class="grid study">
+    <figure>
+      <div class="photo">
+        <img id="cat" data-src="photo_etching_cat.jpg" width="1242" height="1242" alt="흰 우유 위에 고양이 얼굴을 에칭한 라떼아트 사진" hidden>
+        <div id="fallback">
+          <strong data-en="Cat etching photograph">고양이 에칭 실사 사진</strong>
+          <p class="small" data-en="Keep photo_etching_cat.jpg beside the HTML file and reload, or open the photo here.">HTML과 같은 폴더에 photo_etching_cat.jpg를 두고 새로고침하거나 여기서 사진을 열어 보세요.</p>
+          <button class="outline" id="choose" data-en="Open local photo">내 사진 열기</button>
+          <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <p id="fileError" role="status" hidden data-en="Couldn’t open this photo. Choose another image.">사진을 열 수 없습니다. 다른 사진을 선택하세요.</p>
+        </div>
+      </div>
+      <figcaption><small id="alt"></small><span data-en="Pour the shape. Etch the expression.">푸어링이 바탕을 만들고 에칭이 표정을 넣습니다.</span></figcaption>
+    </figure>
+    <ol class="points">
+      <li class="point"><h3 data-en="Start with the edge">가장자리부터 봅니다</h3><p data-en="Follow the boundary between white and brown. Is it even? Uniform microfoam helps keep this edge crisp.">흰 면과 갈색이 만나는 경계를 따라가 보세요. 미세한 거품의 크기가 고르면 경계가 또렷해집니다.</p></li>
+      <li class="point"><h3 data-en="Check the shape and contrast">면의 모양과 대비를 봅니다</h3><p data-en="A thick foam layer resists the pour. A thin one lets it spread. Espresso concentration also affects contrast.">거품층이 두꺼우면 그림이 잘 들어가지 않고 얇으면 흩어집니다. 선명함을 볼 때는 크레마 양과 함께 에스프레소 농도도 살펴보세요.</p></li>
+      <li class="point"><h3 data-en="Find the etched strokes">표정을 만든 획을 찾습니다</h3><p data-en="Trace the fine lines with your eyes. Where does a single stroke give the poured shape its expression?">푸어링으로 만든 면에서 가는 선만 눈으로 따라가 보세요. 어느 한 획에서 고양이 표정이 살아나는지 살펴봅니다.</p></li>
+    </ol>
+  </div>
+</section>
+<section id="quiz" aria-labelledby="quizTitle">
+  <div class="cap"><div class="title"><i class="num">04</i><h2 id="quizTitle" data-en="Quick quiz">자가 진단 퀴즈</h2></div><span class="score" id="score" role="status"></span></div>
+  <div class="quiz" id="questions"></div>
+</section>
+<section id="practice" aria-labelledby="practiceTitle">
+  <div class="cap"><div class="title"><i class="num">05</i><h2 id="practiceTitle" data-en="Practice checklist">실습 체크리스트</h2></div><button class="outline" id="clear" data-en="Clear all">전체 초기화</button></div>
+  <div class="row"><span id="saved" class="small"></span><span id="count" class="score" role="status"></span></div>
+  <div class="bar" id="progress" role="progressbar" aria-labelledby="practiceTitle" aria-valuemin="0" aria-valuemax="8"><div></div></div>
+  <div class="tasks" id="tasks"></div>
+</section>
+<aside class="next">
+  <div class="kicker" data-en="UP NEXT / CHAPTER 02">다음 장 예고 / 제02장</div>
+  <p data-en="Steam milk that flows as one. Learn to match the sound to the texture.">소리와 질감을 함께 보며 우유와 거품이 하나로 흐르도록 스팀하는 법을 익힙니다.</p>
+</aside>
+</main>
+<footer class="wrap row"><span class="logo">woodenTAMPER</span><small data-en="Latte Art by Jihoon Kim. 50 Etching Designs and Foundational Skills.">우든탬퍼 김지훈의 라떼아트 교과서. 에칭 50 디자인과 기본 스킬.</small></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const key="woodenTAMPER.ch01.checks.v1", languageKey="woodenTAMPER.lang";
+let available=true;
+function read(k){
+  try{return localStorage.getItem(k)}catch{available=false;return null}
+}
+function save(k,v){
+  try{localStorage.setItem(k,v)}catch{available=false}
+}
+const url=new URL(location.href), param=url.searchParams.get("lang");
+let lang=[param,read(languageKey)].find(x=>x==="ko"||x==="en")||"ko";
+const t=(ko,en)=>lang==="ko"?ko:en;
+const textNodes=[...document.querySelectorAll("[data-en]")];
+textNodes.forEach(el=>el.dataset.ko=el.textContent);
+const defaults=[1,2,58,10], values=defaults.slice(), answers=[-1,-1,-1];
+let mask=Number(read(key))&255;
+const fields=[["height",0.5,5,0.1],["flow",1,3,1],["temp",50,70,1],["tilt",0,45,1]];
+const names=()=>t(["낙차","유속","스팀 온도","컵 각도"],["Spout height","Flow","Milk temperature","Cup tilt"]);
+const speeds=()=>t(["느림","보통","빠름"],["Slow","Medium","Fast"]);
+const state=n=>t(["안정","주의","교정 필요"],["Stable","Caution","Adjust"])[n];
+const display=i=>[values[0].toFixed(1)+" cm",speeds()[values[1]-1]+" ("+values[1]+"/3)",values[2]+t("℃"," °C"),values[3]+"°"][i];
+function controls(){
+  const hints=t(["스파우트 끝에서 커피 표면까지","유속은 세 단계로 비교합니다.","온도계로 확인한 우유 온도","컵을 똑바로 세우면 0°입니다."],
+    ["From the spout tip to the coffee surface","Compare three flow settings.","Milk temperature on your thermometer","An upright cup is at 0°."]);
+  $("controls").innerHTML=fields.map(([id,min,max,step],i)=>`
+    <div class="control">
+      <div class="row"><label for="${id}"><span id="name${i}">${names()[i]}</span><span class="badge" id="badge${i}"></span></label><output for="${id}" id="v${i}"></output></div>
+      <div class="small" id="hint${i}">${hints[i]}</div>
+      <input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${values[i]}" aria-labelledby="name${i}" aria-describedby="hint${i} badge${i}">
+      ${i===1?`<div class="switch" role="group" aria-labelledby="name1">${speeds().map((s,j)=>`<button data-speed="${j+1}">${s}</button>`).join("")}</div>`:`<div class="row small"><span>${min}</span><span>${max}</span></div>`}
+      <p class="mini" id="mini${i}"></p>
+    </div>`).join("");
+  diagnose();
+}
+function diagnose(){
+  const [h,f,m,a]=values;
+  const rows=[
+    h>2.5?[2,t("낙차가 커서 흰 거품이 커피 속으로 잠기기 쉽습니다.","The spout is high enough for the white foam to sink."),t("스파우트 끝을 표면 가까이 낮추세요.","Bring the tip closer to the surface.")]:
+    h>1.5?[1,t("스파우트가 멀어 흰 면이 잘 드러나지 않을 수 있습니다.","The white shape may be hard to see from this height."),t("핸들링할 때는 약 1~1.5cm로 낮춰 보세요.","Try 1–1.5 cm when moving the pitcher.")]:
+    [0,t("표면 가까이에서 붓는 범위입니다.","The spout is close to the surface."),t("표면에 닿지 않게 하고 핸들링할 때는 약 1~1.5cm를 유지하세요.","Avoid touching the surface. Allow about 1–1.5 cm for pitcher movement.")],
+    f===1?[1,t("유속이 느리고 유량도 적으면 그림이 작아집니다.","A slow, light pour can make a smaller design."),t("그림이 작다면 박자를 유지하며 유량을 조금 늘리세요.","For a larger shape, pour a little more at the same rhythm.")]:
+    f===3?[1,t("그림을 크게 만들 수 있지만 흐름을 제어하기 어려워집니다.","A fast pour can make a larger shape that’s harder to control."),t("크기가 맞으면 유지하고 번지면 유량을 줄이세요.","Keep the flow if the size is right. Ease off if the shape spreads.")]:
+    [0,t("크기와 흐름의 균형을 잡기 좋은 단계입니다.","This setting helps balance size and control."),t("유량과 박자를 일정하게 유지하세요.","Keep the pour and rhythm steady.")],
+    m>=66?[2,t("온도가 높아 거품이 빨리 마르거나 거칠어질 수 있습니다.","At this temperature, foam may dry out quickly or become coarse."),t("다음 잔은 온도계를 보며 스팀을 더 일찍 멈춰 보세요.","Watch the thermometer and stop steaming earlier on the next cup.")]:
+    m>60?[1,t("우유 온도가 연습 기준보다 높습니다.","Milk temperature is above the practice range."),t("다음 잔은 55~60℃에서 소리와 질감을 확인하세요.","Check sound and texture at 55–60 °C on the next cup.")]:
+    m<55?[1,t("우유 온도가 연습 기준보다 낮습니다.","Milk temperature is below the practice range."),t("55~60℃에 가까워질 때 음색과 질감을 살피세요.","Listen and check texture as you approach 55–60 °C.")]:
+    [0,t("우유 온도가 연습 범위에 있습니다.","Milk temperature is in the practice range."),t("고운 거품과 우유가 함께 흐르는지 보세요.","Check that the milk and fine foam flow as one.")],
+    a>30?[2,t("컵을 많이 기울인 채로 부으면 원이 찌그러지기 쉽습니다.","Pouring at this tilt can distort the circle."),t("기울기를 줄이고 붓기 시작한 뒤 한 박자 늦게 세우세요.","Reduce the tilt. Start pouring, then wait a beat before straightening.")]:
+    a>15?[1,t("컵을 세우는 타이밍에 따라 원이 흔들릴 수 있습니다.","The circle may shift as you straighten the cup."),t("기울기를 조금 줄이고 한 박자 뒤에 세우세요.","Reduce the tilt a little and wait a beat before straightening.")]:
+    [0,t("컵의 기울기가 작습니다.","The cup is nearly upright."),t("기울였다면 붓기 시작하고 한 박자 뒤에 세우세요.","If the cup is tilted, wait a beat after you start pouring to straighten it.")]
+  ];
+  const level=Math.max(...rows.map(r=>r[0]));
+  const first=[2,0,3,1].find(i=>rows[i][0]===level);
+  $("report").dataset.level=level;
+  $("status").textContent=state(level);
+  $("cause").textContent=level?rows[first][1]:t("네 가지 설정이 모두 기본 연습 범위에 있습니다.","All four settings are in the practice range.");
+  $("action").textContent=level?rows[first][2]:t("흰 면이 떠오르는지 보고 한 박자 뒤에 컵을 세우세요.","Look for white on the surface. Wait a beat, then straighten the cup.");
+  $("metrics").innerHTML=rows.map(([n,why,fix],i)=>{
+    const [id,min,max]=fields[i], x=values[i], pos=100*(x-min)/(max-min);
+    $(id).value=x;
+    $(id).style.setProperty("--fill",pos+"%");
+    $(id).setAttribute("aria-valuetext",display(i));
+    $("v"+i).textContent=display(i);
+    $("badge"+i).dataset.level=n;
+    $("badge"+i).textContent=state(n);
+    $("mini"+i).dataset.level=n;
+    $("mini"+i).textContent=n?why+" "+fix:"";
+    return `<div class="metric" data-level="${n}">
+      <div class="row">${names()[i]}<span>${display(i)} / ${state(n)}</span></div>
+      <div class="bar" aria-hidden="true"><div style="width:${pos}%"></div></div>
+      <p class="small">${n&&i!==first?why+" ":""}${fix}</p></div>`;
+  }).join("");
+  document.querySelectorAll("[data-speed]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.speed)===f));
+}
+$("controls").addEventListener("input",e=>{
+  const i=fields.findIndex(r=>r[0]===e.target.id);
+  if(i!==-1){values[i]=e.target.valueAsNumber;diagnose()}
+});
+$("controls").addEventListener("click",e=>{
+  if(e.target.dataset.speed){values[1]=Number(e.target.dataset.speed);diagnose()}
+});
+$("reset").addEventListener("click",()=>{Object.assign(values,defaults);diagnose()});
+function quizData(){
+  return [
+    [t("낙차는 어디서부터 재나요?","Where does pour height start?"),t(["피처 몸통 아래","스파우트 끝","컵 가장자리"],["Base of the pitcher","Tip of the spout","Rim of the cup"]),1,t("스파우트 끝에서 커피 표면까지의 거리가 낙차입니다.","Measure from the spout tip to the surface of the coffee.")],
+    [t("영상의 42.85초 전후에 들리는 변화는?","What changes around 42.85 seconds?"),t(["날카로운 음색이 둥글어진다","전체 음량이 급격히 줄어든다","스팀 소리가 사라진다"],["The sharp edge softens","Overall volume drops sharply","The steam goes silent"]),0,t("2.9~3.4 kHz 대역이 약해지며 날카로운 음색이 둥글어집니다. 소리만으로 온도를 확정할 수 없습니다.","The tone softens as the 2.9–3.4 kHz band drops. Sound alone can’t tell you the temperature.")],
+    [t("기울인 컵은 언제 세울까요?","When should you straighten a tilted cup?"),t(["붓기 직전","붓는 순간 바로","붓기 시작하고 한 박자 뒤"],["Just before pouring","As soon as you pour","One beat after you start"]),2,t("붓기 시작하고 한 박자 뒤에 세우세요. 급히 세우면 원이 찌그러질 수 있습니다.","Wait one beat. Straightening too soon can distort the circle.")]
+  ];
+}
+function quiz(){
+  $("questions").innerHTML=quizData().map(([q,options],i)=>`
+    <fieldset class="box"><legend><i class="num">0${i+1}</i>${q}</legend>
+    ${options.map((o,j)=>`<label class="option"><input type="radio" name="q${i}" data-q="${i}" value="${j}" ${answers[i]===j?"checked":""}>${o}</label>`).join("")}
+    <div class="feedback" id="result${i}" role="status"></div></fieldset>`).join("");
+  grade();
+}
+function grade(){
+  let total=0;
+  quizData().forEach(([,,correct,why],i)=>{
+    if(answers[i]<0)return;
+    const ok=answers[i]===correct, el=$("result"+i);
+    if(ok)total++;
+    el.dataset.level=ok?0:2;
+    const result=ok?t("정답입니다","Correct"):t("오답입니다","Incorrect");
+    el.innerHTML=`<b>${result}</b>${why}`;
+  });
+  $("score").textContent=total+"/3 "+t("정답","correct");
+}
+$("questions").addEventListener("change",e=>{answers[e.target.dataset.q]=Number(e.target.value);grade()});
+function checklist(){
+  const items=[
+    t("고운 거품과 우유가 함께 흐르는지 봤다.","I checked that fine foam and milk flowed together."),
+    t("음색이 둥글어질 때 온도계 수치를 기록했다.","I noted the temperature when the sound softened."),
+    t("에스프레소와 우유를 3~4초간 섞었다.","I mixed the espresso and milk for 3–4 seconds."),
+    t("스파우트 끝과 커피 표면 사이를 확인했다.","I checked the gap between the spout and the coffee."),
+    t("유량과 박자를 일정하게 유지했다.","I kept the pour and rhythm steady."),
+    t("붓기 시작한 뒤 한 박자 늦게 컵을 세웠다.","I waited a beat before straightening the cup."),
+    t("흰 면의 경계를 살핀 뒤 에칭으로 선을 더했다.","I checked the white edge before etching the lines."),
+    t("스팀이 끝나고 약 30초 안에 잔을 완성했다.","I finished within about 30 seconds of steaming.")
+  ];
+  $("tasks").innerHTML=items.map((s,i)=>`<label class="option"><input type="checkbox" value="${i}" ${mask&(1<<i)?"checked":""}>${s}</label>`).join("");
+  progress();
+}
+function progress(){
+  const n=$("tasks").querySelectorAll(":checked").length;
+  $("count").textContent=n+"/8 "+t("완료","complete");
+  $("progress").setAttribute("aria-valuenow",n);
+  $("progress").firstElementChild.style.width=n/8*100+"%";
+  $("saved").textContent=available?t("이 브라우저에 자동 저장됩니다.","Saved in this browser."):t("저장이 차단되어 이 화면에서만 유지됩니다.","Storage blocked. Changes last only on this page.");
+}
+$("tasks").addEventListener("change",e=>{
+  const bit=1<<Number(e.target.value);
+  mask=e.target.checked?mask|bit:mask&~bit;
+  save(key,mask);progress();
+});
+$("clear").addEventListener("click",()=>{mask=0;save(key,0);checklist()});
+function render(){
+  document.documentElement.lang=lang;
+  textNodes.forEach(el=>el.textContent=el.dataset[lang]);
+  document.title=t("에칭 전, 우유를 읽는 법","Reading the Milk Before You Etch")+" | woodenTAMPER";
+  for(const l of ["ko","en"])$(l).setAttribute("aria-pressed",l===lang);
+  $("cat").alt=$("alt").textContent=t("흰 우유 위에 고양이 얼굴을 에칭한 라떼아트 사진","Latte art with a cat’s face etched into a white milk base");
+  controls();quiz();checklist();clipUpdate();
+}
+for(const l of ["ko","en"])$(l).addEventListener("click",()=>{
+  if(lang===l)return;
+  const anchor=[...document.querySelectorAll("main>section")].reverse().find(s=>s.getBoundingClientRect().top<100);
+  const top=anchor?.getBoundingClientRect().top;
+  lang=l;save(languageKey,lang);
+  if(param!==null){
+    url.searchParams.set("lang",lang);url.hash=location.hash;
+    try{history.replaceState(null,"",url)}catch{}
+  }
+  render();
+  if(anchor)window.scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:"instant"});
+});
+const cat=$("cat");
+let localPhoto="";
+cat.addEventListener("load",()=>{cat.hidden=false;$("fallback").hidden=true});
+cat.addEventListener("error",()=>{cat.hidden=true;$("fallback").hidden=false;$("fileError").hidden=false});
+$("choose").addEventListener("click",()=>$("file").click());
+$("file").addEventListener("change",e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  if(localPhoto)URL.revokeObjectURL(localPhoto);
+  localPhoto=URL.createObjectURL(file);cat.src=localPhoto;
+});
+const clip=$("steamClip"),clipTime=$("clipTime");
+let clipDuration=58.2;
+function clipUpdate(){
+  if(!clip||!clipTime||clip.readyState<1)return;
+  if(isFinite(clip.duration)&&clip.duration>0)clipDuration=clip.duration;
+  clipTime.textContent=clip.currentTime.toFixed(1)+" / "+clipDuration.toFixed(1)+t("초"," s");
+}
+if(clip){
+  clip.addEventListener("loadedmetadata",clipUpdate);
+  clip.addEventListener("timeupdate",clipUpdate);
+  document.querySelectorAll(".jump").forEach(b=>b.addEventListener("click",()=>{
+    const at=Number(b.dataset.at);
+    const go=()=>{try{clip.currentTime=at}catch{}const p=clip.play();if(p&&p.catch)p.catch(()=>{})};
+    if(clip.readyState>=1)go();else clip.addEventListener("loadedmetadata",go,{once:true});
+  }));
+}
+render();
+if(["file:","http:","https:"].includes(location.protocol)){
+const probe=document.createElement("object");
+probe.type="text/plain";
+probe.data=cat.dataset.src;
+probe.style.cssText="position:absolute;width:0;height:0;visibility:hidden";
+probe.setAttribute("aria-hidden","true");
+probe.addEventListener("load",()=>{probe.remove();if(!localPhoto)cat.src=cat.dataset.src});
+probe.addEventListener("error",()=>probe.remove());
+document.body.append(probe);
+}
+</script>
+</body>
+</html>
