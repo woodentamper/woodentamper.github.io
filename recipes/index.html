@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Signature Recipe Pack Vol. 01 | woodenTAMPER, Seoul</title>
-<meta name="description" content="Four seasonal café drink recipes from woodenTAMPER in Seoul: an English recipe book and an Excel cost calculator in one pack. Vol. 01, $4.99 on Gumroad.">
+<title>Signature Recipe Pack Vol. 01 and Create Your Own Cocktails | woodenTAMPER, Seoul</title>
+<meta name="description" content="Two books from woodenTAMPER, Seoul: Signature Recipe Pack Vol. 01, four café drinks with a cost calculator ($4.99), and Create Your Own Cocktails ($9.99).">
 <meta name="theme-color" content="#FAF7F2">
 <link rel="canonical" href="https://woodentamper.github.io/recipes/">
 <link rel="icon" href="../favicon.png" type="image/png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Signature Recipe Pack Vol. 01 | woodenTAMPER">
-<meta property="og:description" content="Four seasonal drinks developed for the Seoul Cafe Show, written down for the bar. English recipe book and Excel cost calculator.">
+<meta property="og:title" content="Signature Recipe Pack Vol. 01 and Create Your Own Cocktails | woodenTAMPER">
+<meta property="og:description" content="Four seasonal café drinks with an Excel cost calculator, and an 88-page illustrated cocktail book, from woodenTAMPER in Seoul.">
 <meta property="og:url" content="https://woodentamper.github.io/recipes/">
 <meta property="og:site_name" content="woodenTAMPER">
 <meta property="og:image" content="https://woodentamper.github.io/recipes/pandan-actual.jpg">
@@ -19,19 +19,38 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "Signature Recipe Pack Vol. 01",
-  "description": "Four seasonal café drink recipes from woodenTAMPER in Seoul. English 7-page recipe book and Excel cost calculator.",
-  "image": "https://woodentamper.github.io/recipes/pandan-actual.jpg",
-  "brand": {"@type": "Brand", "name": "woodenTAMPER"},
-  "author": {"@type": "Person", "name": "Jeehoon Kim"},
-  "offers": {
-    "@type": "Offer",
-    "price": "4.99",
-    "priceCurrency": "USD",
-    "availability": "https://schema.org/InStock",
-    "url": "https://woodentamper.gumroad.com/l/signature-recipe-vol-01"
-  }
+  "@graph": [
+    {
+      "@type": "Product",
+      "name": "Signature Recipe Pack Vol. 01",
+      "description": "Four seasonal café drink recipes from woodenTAMPER in Seoul. English 7-page recipe book and Excel cost calculator.",
+      "image": "https://woodentamper.github.io/recipes/pandan-actual.jpg",
+      "brand": {"@type": "Brand", "name": "woodenTAMPER"},
+      "author": {"@type": "Person", "name": "Jeehoon Kim"},
+      "offers": {
+        "@type": "Offer",
+        "price": "4.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://woodentamper.gumroad.com/l/signature-recipe-vol-01"
+      }
+    },
+    {
+      "@type": "Product",
+      "name": "Create Your Own Cocktails",
+      "description": "The Art and Method of Crafting Signature Cocktails. 88-page illustrated digital edition (PDF, 194 x 260 mm) by Jeehoon Kim (woodenTAMPER, Seoul).",
+      "image": "https://woodentamper.github.io/recipes/cocktail-book-cover.jpg",
+      "brand": {"@type": "Brand", "name": "woodenTAMPER"},
+      "author": {"@type": "Person", "name": "Jeehoon Kim"},
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://woodentamper.gumroad.com/l/create-your-own-cocktails"
+      }
+    }
+  ]
 }
 </script>
 <style>
@@ -138,6 +157,17 @@ h1{
 }
 .hero-photo figcaption{margin-top:12px;font-size:.78rem;letter-spacing:.03em;color:var(--navy-55)}
 
+/* Cocktail book */
+.section.book-section{padding-top:clamp(24px,3.4vw,44px)}
+.book{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);column-gap:clamp(28px,5vw,72px);align-items:center}
+.book-cover img{width:100%;border-radius:4px;background:var(--ivory-deep);box-shadow:0 34px 64px -36px rgba(28,42,58,.6)}
+.book-sub{font-family:var(--display);font-weight:500;font-size:clamp(1.22rem,1.9vw,1.5rem);line-height:1.32;color:var(--navy);margin-top:14px;text-wrap:balance}
+.book-intro{margin-top:16px;font-size:clamp(.95rem,1.2vw,1.02rem);line-height:1.76;color:var(--navy-75);max-width:36em}
+.book-facts{margin-top:18px;display:grid;gap:8px;max-width:36em}
+.book-facts li{position:relative;padding-left:18px;font-size:.92rem;line-height:1.62;color:var(--navy-65)}
+.book-facts li::before{content:"";position:absolute;left:1px;top:.66em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.book .hero-actions{margin-top:26px}
+
 /* Sections */
 .section{padding-top:clamp(36px,5vw,66px);padding-bottom:clamp(36px,5vw,66px)}
 .section + .section{border-top:1px solid var(--line)}
@@ -198,12 +228,14 @@ h2{
   .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "photo" "body";row-gap:26px}
   .hero-photo{max-width:520px;width:100%;margin:0 auto}
   .hero-photo figcaption{text-align:center}
+  .book{grid-template-columns:minmax(0,1fr);row-gap:26px}
+  .book-cover{width:100%;max-width:320px;margin:0 auto}
 }
 @media (max-width:640px){
   .inside-grid{grid-template-columns:minmax(0,1fr)}
   .drink{grid-template-columns:auto minmax(0,1fr);row-gap:8px}
   .drink-meta{grid-column:2;grid-row:2;justify-content:flex-start}
-  .hero .btn,.cta-panel .btn{display:flex;width:100%;padding-left:18px;padding-right:18px}
+  .hero .btn,.book .btn,.cta-panel .btn{display:flex;width:100%;padding-left:18px;padding-right:18px}
   .footer-inner{align-items:flex-start}
 }
 </style>
@@ -309,6 +341,37 @@ h2{
       <p class="cta-fine">One-time purchase on Gumroad. 7-page PDF and Excel workbook, ready to download.</p>
     </section>
   </div>
+
+  <section class="section book-section book wrap" aria-labelledby="cocktail-title" id="cocktail-book">
+    <figure class="book-cover">
+      <img src="cocktail-book-cover.jpg" width="900" height="1261" alt="Cover of the book Create Your Own Cocktails, with watercolor illustrations of cocktails, citrus fruit and fresh herbs" loading="lazy" decoding="async">
+    </figure>
+    <div class="book-body">
+      <p class="eyebrow">Cocktail book</p>
+      <h2 id="cocktail-title">Create Your Own Cocktails</h2>
+      <p class="book-sub">The Art and Method of Crafting Signature Cocktails</p>
+      <p class="book-intro">Flavor pairing, naming, balance, technique, garnish, and a printable page-64 signature cocktail worksheet for personal use.</p>
+      <ul class="book-facts">
+        <li>88-page illustrated digital edition (PDF, 194 x 260 mm)</li>
+        <li>Originally published in Korean as 당신만의 칵테일을 만드세요.</li>
+        <li>Written and edited by Jeehoon Kim (woodenTAMPER, Seoul).</li>
+      </ul>
+      <div class="hero-actions">
+        <a class="btn" href="https://woodentamper.gumroad.com/l/create-your-own-cocktails" target="_blank" rel="noopener">Get Create Your Own Cocktails ($9.99)</a>
+        <p class="btn-note">88-page illustrated PDF. Digital download on Gumroad.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="cta-panel" aria-labelledby="cocktail-cta-title">
+      <p class="eyebrow">Cocktail book</p>
+      <h2 id="cocktail-cta-title">Create your own signature cocktails.</h2>
+      <p class="cta-sub">The Art and Method of Crafting Signature Cocktails, in 88 illustrated pages.</p>
+      <a class="btn" href="https://woodentamper.gumroad.com/l/create-your-own-cocktails" target="_blank" rel="noopener">Get Create Your Own Cocktails ($9.99)</a>
+      <p class="cta-fine">One-time purchase on Gumroad. 88-page PDF (194 x 260 mm), ready to download.</p>
+    </section>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -321,7 +384,7 @@ h2{
       <a href="https://www.instagram.com/woodentamper/" target="_blank" rel="noopener">Instagram (@woodentamper)</a>
       <a href="https://woodentamper.github.io/">Home</a>
     </nav>
-    <p class="footer-fine">woodenTAMPER, Seoul. Signature Recipe Pack Vol. 01 by Jeehoon Kim.</p>
+    <p class="footer-fine">woodenTAMPER, Seoul. Signature Recipe Pack Vol. 01 and Create Your Own Cocktails by Jeehoon Kim.</p>
   </div>
 </footer>
 
