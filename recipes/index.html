@@ -13,8 +13,10 @@
 <meta property="og:description" content="Four seasonal café drinks with an Excel cost calculator, and an 88-page illustrated cocktail book, from woodenTAMPER in Seoul.">
 <meta property="og:url" content="https://woodentamper.github.io/recipes/">
 <meta property="og:site_name" content="woodenTAMPER">
-<meta property="og:image" content="https://woodentamper.github.io/recipes/pandan-actual.jpg">
-<meta property="og:image:alt" content="Dual-Milk Pandan Latte in a stemmed glass on a wooden table">
+<meta property="og:image" content="https://woodentamper.github.io/recipes/vol01-banner.jpg">
+<meta property="og:image:alt" content="Signature Recipe Pack Vol. 01 promotional banner: four café drinks from woodenTAMPER, Seoul, A4 PDF 7 pages">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -24,7 +26,7 @@
       "@type": "Product",
       "name": "Signature Recipe Pack Vol. 01",
       "description": "Four seasonal café drink recipes from woodenTAMPER in Seoul. English 7-page recipe book and Excel cost calculator.",
-      "image": "https://woodentamper.github.io/recipes/pandan-actual.jpg",
+      "image": "https://woodentamper.github.io/recipes/vol01-banner.jpg",
       "brand": {"@type": "Brand", "name": "woodenTAMPER"},
       "author": {"@type": "Person", "name": "Jeehoon Kim"},
       "offers": {
@@ -110,16 +112,10 @@ ul,ol{padding:0;list-style:none}
 
 /* Hero */
 .hero{
-  display:grid;
-  grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
-  grid-template-areas:"head photo" "body photo";
-  column-gap:clamp(32px,5vw,72px);
-  padding-top:clamp(36px,5.5vw,80px);
-  padding-bottom:clamp(40px,5.5vw,76px);
+  padding-top:clamp(36px,5.5vw,72px);
+  padding-bottom:clamp(40px,5.5vw,72px);
 }
-.hero-head{grid-area:head}
-.hero-photo{grid-area:photo;align-self:center}
-.hero-body{grid-area:body}
+.hero-head{max-width:46em}
 .eyebrow{
   display:flex;align-items:center;gap:12px;
   font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
@@ -151,11 +147,14 @@ h1{
 .btn:active{transform:translateY(0)}
 .btn-note{margin-top:14px;font-size:.8rem;line-height:1.6;color:var(--navy-55);letter-spacing:.01em}
 
-.hero-photo img{
-  width:100%;border-radius:4px;background:var(--ivory-deep);
-  box-shadow:0 34px 64px -36px rgba(28,42,58,.6);
+.hero-banner{margin-top:clamp(28px,4vw,48px)}
+.hero-banner img{
+  width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;
+  border-radius:6px;background:var(--ivory-deep);
+  box-shadow:0 34px 64px -36px rgba(28,42,58,.55);
 }
-.hero-photo figcaption{margin-top:12px;font-size:.78rem;letter-spacing:.03em;color:var(--navy-55)}
+.hero-banner figcaption{margin-top:12px;font-size:.78rem;letter-spacing:.03em;color:var(--navy-55)}
+.hero-body{margin-top:clamp(26px,3.6vw,42px)}
 
 /* Cocktail book */
 .section.book-section{padding-top:clamp(24px,3.4vw,44px)}
@@ -179,7 +178,10 @@ h2{
 .section-sub{margin-top:12px;font-size:.98rem;line-height:1.7;color:var(--navy-65);max-width:38em}
 
 /* Drinks */
-.drinks{margin-top:clamp(22px,3vw,36px);border-top:1px solid var(--line-strong)}
+.drinks-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr);column-gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(22px,3vw,36px)}
+.drinks{border-top:1px solid var(--line-strong)}
+.drinks-photo img{width:100%;border-radius:4px;background:var(--ivory-deep);box-shadow:0 34px 64px -36px rgba(28,42,58,.6)}
+.drinks-photo figcaption{margin-top:12px;font-size:.78rem;letter-spacing:.03em;color:var(--navy-55)}
 .drink{
   display:grid;grid-template-columns:auto minmax(0,1fr) auto;
   column-gap:clamp(16px,3vw,34px);align-items:baseline;
@@ -225,9 +227,9 @@ h2{
 .footer-fine{width:100%;font-size:.74rem;letter-spacing:.02em;color:var(--navy-55);margin-top:2px}
 
 @media (max-width:860px){
-  .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "photo" "body";row-gap:26px}
-  .hero-photo{max-width:520px;width:100%;margin:0 auto}
-  .hero-photo figcaption{text-align:center}
+  .drinks-layout{grid-template-columns:minmax(0,1fr);row-gap:30px}
+  .drinks-photo{width:100%;max-width:340px;margin:0 auto}
+  .drinks-photo figcaption{text-align:center}
   .book{grid-template-columns:minmax(0,1fr);row-gap:26px}
   .book-cover{width:100%;max-width:320px;margin:0 auto}
 }
@@ -257,9 +259,9 @@ h2{
       <p class="lead">Four seasonal drinks developed for the Seoul Cafe Show, written down the way they are made behind the bar.</p>
     </div>
 
-    <figure class="hero-photo">
-      <img src="pandan-actual.jpg" width="1200" height="1786" alt="Dual-Milk Pandan Latte in a stemmed glass, pale pandan milk beneath dark iced coffee, on a wooden table" fetchpriority="high">
-      <figcaption>Dual-Milk Pandan Latte, served iced in a stemmed glass.</figcaption>
+    <figure class="hero-banner">
+      <img src="vol01-banner.jpg" width="1280" height="720" alt="Signature Recipe Pack Vol. 01 promotional banner from woodenTAMPER: four café-ready drinks, grams and milliliters for every step, A4 PDF 7 pages" fetchpriority="high">
+      <figcaption>Vol. 01 promotional banner (styled backdrops; drinks developed in Seoul by Jeehoon Kim).</figcaption>
     </figure>
 
     <div class="hero-body">
@@ -276,6 +278,7 @@ h2{
     <h2 id="drinks-title">Four drinks, one page each.</h2>
     <p class="section-sub">Four café drinks, iced and hot, built around clear flavor layers and simple bar steps.</p>
 
+    <div class="drinks-layout">
     <ol class="drinks">
       <li class="drink">
         <span class="drink-num" aria-hidden="true">01</span>
@@ -310,6 +313,11 @@ h2{
         <div class="drink-meta"><span class="drink-oz">11 oz</span><span class="chip">Hot</span></div>
       </li>
     </ol>
+    <figure class="drinks-photo">
+      <img src="pandan-actual.jpg" width="1200" height="1786" alt="Dual-Milk Pandan Latte in a stemmed glass, pale pandan milk beneath dark iced coffee, on a wooden table" loading="lazy" decoding="async">
+      <figcaption>Actual photo off the counter (Dual-Milk Pandan Latte).</figcaption>
+    </figure>
+    </div>
   </section>
 
   <section class="section wrap" aria-labelledby="inside-title">
